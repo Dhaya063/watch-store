@@ -3,14 +3,17 @@
 const CART_KEY = 'minuteMastersCart';
 const MAX_QUANTITY = 10;
 
-// Returns the saved cart as [{ id, quantity }], dropping anything that isn't a valid entry.
+// Returns the saved cart as [{ id, quantity }].
 function readCart() {
-    let saved;
     try {
-        saved = JSON.parse(localStorage.getItem(CART_KEY));
+        return getValidItems(JSON.parse(localStorage.getItem(CART_KEY)));
     } catch (error) {
         return []; // Corrupted data, or storage is blocked
     }
+}
+
+// Drops anything in a saved list that isn't a valid { id, quantity } entry.
+function getValidItems(saved) {
     if (!Array.isArray(saved)) {
         return [];
     }
@@ -88,11 +91,21 @@ function getSubtotal(lines) {
     return lines.reduce((sum, line) => sum + line.total, 0);
 }
 
-// Header cart count: total units, so two of the same watch count as 2.
+// Total units, so two of the same watch count as 2.
+function countItems(items) {
+    return items.reduce((sum, item) => sum + item.quantity, 0);
+}
+
+// e.g. "1 item" or "3 items"
+function formatItemCount(items) {
+    const count = countItems(items);
+    return `${count} ${count === 1 ? 'item' : 'items'}`;
+}
+
 function updateCartCount() {
-    const count = readCart().reduce((sum, item) => sum + item.quantity, 0);
-    document.getElementById('cartCount').textContent = count;
-    document.getElementById('cartLink').setAttribute('aria-label', `Cart, ${count} ${count === 1 ? 'item' : 'items'}`);
+    const items = readCart();
+    document.getElementById('cartCount').textContent = countItems(items);
+    document.getElementById('cartLink').setAttribute('aria-label', `Cart, ${formatItemCount(items)}`);
 }
 
 // Short message at the bottom of the screen, also announced by screen readers.

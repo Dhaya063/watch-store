@@ -16,15 +16,15 @@
 <body class="bg-gray-100 font-sans">
 
     <!-- Header -->
-    <header class="bg-blue-600 text-white p-4 shadow-md">
-        <div class="container mx-auto flex justify-between items-center">
-            <h1 class="text-2xl font-bold">Minute Masters</h1>
+    <header class="relative bg-blue-600 text-white p-4 shadow-md">
+        <div class="container mx-auto flex flex-wrap gap-y-4 justify-between items-center">
+            <h1 class="text-2xl font-bold md:flex-grow">Minute Masters</h1>
          <!-- Logo -->
         <!-- <div class="flex items-center">
             <img class="h-20 w-auto" src="assets/logo/Minute-Masters-Logo.png" alt="Minute Masters Logo">
         </div> -->
          <!-- Cart Icon with Notification -->
-         <a href="cart.html" id="cartLink" aria-label="Cart" class="relative ml-auto mr-6 md:order-last md:ml-4 md:mr-2 hover:text-yellow-300">
+         <a href="cart.html" id="cartLink" aria-label="Cart" class="relative ml-auto mr-6 md:order-last md:mr-2 hover:text-yellow-300">
             <i class="fas fa-shopping-cart text-2xl"></i>
             <span id="cartCount" class="absolute -top-2 left-4 bg-red-600 text-white text-xs font-bold rounded-full h-5 px-1 flex items-center justify-center" style="min-width: 1.25rem;">0</span>
         </a>
@@ -34,7 +34,7 @@
                 <i class="fas fa-bars"></i>
             </button>
         </div>
-            <nav class="md:flex md:ml-auto text-lg font-semibold items-center hidden">
+            <nav class="md:flex flex-wrap gap-y-4 md:ml-auto md:mr-4 text-lg font-semibold items-center hidden">
                 <a href="index.html" class="text-white hover:text-yellow-300 mx-4">Home</a>
                 <a href="products.html" class="text-white hover:text-yellow-300 mx-4">Products</a>
                 <a href="about.html" class="text-white hover:text-yellow-300 mx-4 bg-gray-800 px-2 py-1 rounded-lg">About</a>
@@ -42,7 +42,7 @@
             </nav>
 
              <!-- Hidden Menu for Mobile -->
-             <div id="mobileMenu" class="absolute text-lg font-semibold top-16 left-0 right-0 bg-blue-600 text-white shadow-lg z-10 w-auto h-full md:hidden hidden pl-10">
+             <div id="mobileMenu" class="absolute text-lg font-semibold top-full left-0 right-0 bg-blue-600 text-white shadow-lg z-10 w-auto h-screen md:hidden hidden pl-10">
                 <a href="index.html" class="block px-4 py-2 my-2 hover:text-yellow-300 ">Home</a>
                 <a href="products.html" class="block px-4 py-2 my-2 hover:text-yellow-300">Products</a>
                 <a href="about.html" class="block px-4 py-2 my-2 hover:text-yellow-300 bg-gray-800 rounded-lg w-11/12">About</a>
@@ -56,7 +56,7 @@
         <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://source.unsplash.com/1600x900/?team');"></div>
         <div class="relative container mx-auto px-4 text-center">
             <h2 class="text-4xl font-bold mb-4">About Us</h2>
-            <p class="text-xl mb-8 px-28 font-semibold">With a coveted range of 40+ international brands and premium Indian brands, Helios collections are stylish, suave and chic. Helios watch store is your one-stop destination for superior Swiss watches, classic analog watches, modern digital watches and futuristic smartwatches from various brands such as Annie Klein, Balmain, Armani Exchange, Bering, Coach, Diesel, Emporio Armani, Fossil, Guess, Kenneth Cole, Lee Cooper, Michael Kors, Nebula, Obaku, Olivia Burton, Police, Raga, Seiko, Seven Friday, Skagen, Titan, Tommy Hilfiger, Swarovski, Fitbit, Fossil Smartwatch, Garmin, Mobvoi, Titan Smart, Alpina, Calvin Klein, Citizen, Frederique Constant, GC, Movado, Tissot, Versace, Victorinox, and Xylys. These cherished timepieces curated by expert brands can become beautiful heirlooms to pass down from generation to generation.</p>
+            <p class="text-xl mb-8 px-4 md:px-28 font-semibold">With a coveted range of 40+ international brands and premium Indian brands, Helios collections are stylish, suave and chic. Helios watch store is your one-stop destination for superior Swiss watches, classic analog watches, modern digital watches and futuristic smartwatches from various brands such as Annie Klein, Balmain, Armani Exchange, Bering, Coach, Diesel, Emporio Armani, Fossil, Guess, Kenneth Cole, Lee Cooper, Michael Kors, Nebula, Obaku, Olivia Burton, Police, Raga, Seiko, Seven Friday, Skagen, Titan, Tommy Hilfiger, Swarovski, Fitbit, Fossil Smartwatch, Garmin, Mobvoi, Titan Smart, Alpina, Calvin Klein, Citizen, Frederique Constant, GC, Movado, Tissot, Versace, Victorinox, and Xylys. These cherished timepieces curated by expert brands can become beautiful heirlooms to pass down from generation to generation.</p>
         </div>
     </section>
 
@@ -64,7 +64,7 @@
     <section class="py-16 bg-gray-200">
         <div class="container mx-auto px-4 text-center">
             <h3 class="text-3xl font-bold mb-12">Meet Our Team</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-32">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" style="gap: 128px;">
                 <!-- Team Member 1 -->
                 <div class="bg-white p-6 rounded-lg shadow-lg">
                     <img src="assets/about-pic/pic1.jpeg" alt="Team Member" class="w-56 h-56 rounded-full mx-auto mb-4 object-cover object-right-bottom">
