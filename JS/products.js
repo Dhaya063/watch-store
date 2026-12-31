@@ -20,7 +20,7 @@ const PRODUCTS = [
         detail: "Men | G-Shock",
         price: 15495,
         keywords: "Casio", // Extra words for search, not shown on the page
-        description: "Discover rugged durability and sleek style with the Casio G-Shock Men Analog-Digital watch. It is designed for formal and casual settings and features a robust resin case and mineral glass for enhanced durability. With 200m water resistance and reliable quartz movement, it's built to withstand various environments. The round dial in black with silver accents offers a modern analog-digital display, complemented by a comfortable resin bracelet in black and silver tones. Complete with unique features like an alarm, this timepiece ensures functionality and fashion-forward appeal for the modern man",
+        description: "Discover rugged durability and sleek style with the Casio G-Shock Men Analog-Digital watch. It is designed for formal and casual settings and features a robust resin case and mineral glass for enhanced durability. With 200m water resistance and reliable quartz movement, it's built to withstand various environments. The green dial offers a modern analog-digital display, complemented by a comfortable dark green resin strap. Complete with unique features like an alarm, this timepiece ensures functionality and fashion-forward appeal for the modern man",
         images: [
             "assets/products/product2/Watch-2.jpg",
             "assets/products/product2/Watch-2.1.jpg",
@@ -33,7 +33,7 @@ const PRODUCTS = [
         name: "Coach",
         detail: "Women | Cadie",
         price: 22995,
-        description: "Add a touch of elegance to your party ensemble with the Coach Cadie collection's sophisticated women's watch. Featuring a distinctive green dial with white accents, this 18mm rectangular timepiece is designed to make a statement. The stainless steel case and rose gold bracelet, highlighted by white details, offer a chic and modern look. With mineral glass crystal and water resistance up to 30 meters, this watch ensures style and durability. The reliable 2-hand quartz movement guarantees precise timekeeping, making it the perfect accessory for any party occasion",
+        description: "Add a touch of elegance to your party ensemble with the Coach Cadie collection's sophisticated women's watch. Featuring a distinctive green dial with rose gold-tone accents, this 18mm rectangular timepiece is designed to make a statement. The case and rose gold bracelet offer a chic and modern look. With mineral glass crystal and water resistance up to 30 meters, this watch ensures style and durability. The reliable 2-hand quartz movement guarantees precise timekeeping, making it the perfect accessory for any party occasion",
         images: [
             "assets/products/product3/Watch-3.jpg",
             "assets/products/product3/Watch-3.1.jpg",
@@ -59,7 +59,7 @@ const PRODUCTS = [
         name: "Balmain",
         detail: "Women | Lady",
         price: 42700,
-        description: "A must-have timepiece for all watch aficionados, this women's analog watch from Balmain will be a perfect pick. Its strap vaunts a silver hue that enhances the look of the watch. Housed in a case, the brown round dial is protected by a sapphire glass. It showcases plain 3-hand, and a crown for time adjustment.",
+        description: "A must-have timepiece for all watch aficionados, this women's analog watch from Balmain will be a perfect pick. Its two-tone silver and rose gold bracelet enhances the look of the watch. Housed in a case, the brown round dial is protected by a sapphire glass. It showcases plain 3-hand, and a crown for time adjustment.",
         images: [
             "assets/products/product5/Watch-5.jpg",
             "assets/products/product5/Watch-5.1.jpg",
@@ -96,7 +96,7 @@ const PRODUCTS = [
     {
         id: "u-boat",
         name: "U Boat",
-        detail: "Men | VIOL ROSE",
+        detail: "Men | Sommerso",
         price: 363000,
         description: "The round case is 46 mm wide as well as 17 mm high and adorns, of course, depending on individual taste, almost every wrist. From the case, the rotating, left sided bezel stands out discreetly, as well as the screw down crown. The caseback of the watch is a stainless steel caseback, screwed, which is the final touch for an appealing design.",
         images: [
@@ -111,7 +111,7 @@ const PRODUCTS = [
         name: "Tommy Hilfiger",
         detail: "Women | Natalie",
         price: 13500,
-        description: "A chic wristwatch, a sporty watch or a trendy watch with an interchangeable strap At Brandfield you have a wide choice of the finest watch brands for your unique look. Go for a watch that suits you and enjoy it for years.",
+        description: "A women's analog watch from Tommy Hilfiger with a grey sunray dial, rose gold-tone hands, a stone-set bezel and a grey metal bracelet.",
         images: [
             "assets/products/product9/Watch-9.jpg",
             "assets/products/product9/Watch-9.1.jpg",
