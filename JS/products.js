@@ -71,7 +71,7 @@ const PRODUCTS = [
         name: "Milus",
         detail: "Unisex | Snow Star",
         price: 187100,
-        description: "A must-have timepiece for all watch aficionados, this women's analog watch from Balmain will be a perfect pick. Its strap vaunts a silver hue that enhances the look of the watch. Housed in a case, the brown round dial is protected by a sapphire glass. It showcases plain 3-hand, and a crown for time adjustment.",
+        description: "The Milus Snow Star is a unisex analog watch with a green dial and a silver-tone case and bracelet. It has three hands and a date window at 3 o'clock.",
         images: [
             "assets/products/product6/Watch-6.jpg",
             "assets/products/product6/Watch-6.1.jpg",
@@ -132,4 +132,68 @@ function getProductFromUrl() {
 // Formats whole rupees with Indian digit grouping, e.g. 187100 -> ₹1,87,100
 function formatPrice(amount) {
     return '₹' + amount.toLocaleString('en-IN');
+}
+
+// The category is the first part of `detail`, e.g. "Men | Bold" -> "men"
+function getCategory(product) {
+    return product.detail.split('|')[0].trim().toLowerCase();
+}
+
+// Unisex watches are also listed under men and women.
+function isInCategory(product, category) {
+    return [category, 'unisex'].includes(getCategory(product));
+}
+
+// Lower case, without accents, apostrophes or punctuation, e.g. "Men's G-Shock" -> "mens g shock"
+function normalizeText(text) {
+    return text.toLowerCase().normalize('NFKD')
+        .replace(/[\u0300-\u036f'\u2019]/g, '')
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+}
+
+// Every word typed must start a word in the product's text, so "men" does not match "women".
+function matchesSearch(product, search) {
+    const query = normalizeText(search);
+    if (!query) {
+        return !search.trim(); // Nothing typed matches everything; only symbols matches nothing
+    }
+    const words = normalizeText([product.name, product.detail, `${getCategory(product)}s watches`, product.description].join(' ')).split(' ');
+    const isWordMatch = query.split(' ').every(term => words.some(word => word.startsWith(term)));
+    // Names can also be typed without their spaces or hyphens, e.g. "gshock"
+    const compactName = normalizeText(product.name).replace(/ /g, '');
+    return isWordMatch || compactName.startsWith(query.replace(/ /g, ''));
+}
+
+// Keys match the option values of the price menu in products.html.
+const PRICE_RANGES = {
+    'under-25000': price => price < 25000,
+    '25000-50000': price => price >= 25000 && price <= 50000,
+    'over-50000': price => price > 50000,
+};
+
+// Keys match the option values of the sort menu in products.html.
+const SORT_ORDERS = {
+    'price-low': (a, b) => a.price - b.price,
+    'price-high': (a, b) => b.price - a.price,
+    'name': (a, b) => a.name.localeCompare(b.name),
+};
+
+// Empty choices are ignored. Without a sort choice, products stay in catalogue order.
+function findProducts({ search = '', category = '', price = '', sort = '' }) {
+    const products = PRODUCTS.filter(function (product) {
+        return matchesSearch(product, search)
+            && (!category || isInCategory(product, category))
+            && (!price || PRICE_RANGES[price](product.price));
+    });
+    return sort ? products.sort(SORT_ORDERS[sort]) : products;
+}
+
+// Other watches for the same wearer, closest in price first.
+function getRelatedProducts(product, count) {
+    const priceGap = other => Math.abs(other.price - product.price);
+    return PRODUCTS
+        .filter(other => other !== product && (isInCategory(other, getCategory(product)) || getCategory(product) === 'unisex'))
+        .sort((a, b) => priceGap(a) - priceGap(b))
+        .slice(0, count);
 }
