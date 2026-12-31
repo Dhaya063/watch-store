@@ -5,11 +5,24 @@ const menuToggle = document.getElementById('menuToggle');
 const mobileMenu = document.getElementById('mobileMenu');
 
 if (menuToggle && mobileMenu) {
+    menuToggle.setAttribute('aria-label', 'Menu');
+    menuToggle.setAttribute('aria-controls', 'mobileMenu');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.classList.add('w-12', 'h-12', '-mx-3', '-my-2'); // Larger touch area without moving the icon
+
     menuToggle.addEventListener('click', function () {
         const isHidden = mobileMenu.classList.toggle('hidden');
         const icon = menuToggle.querySelector('i');
         icon.classList.toggle('fa-bars', isHidden);
         icon.classList.toggle('fa-times', !isHidden);
+        menuToggle.setAttribute('aria-expanded', !isHidden);
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+            menuToggle.click();
+            menuToggle.focus();
+        }
     });
 }
 
