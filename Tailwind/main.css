@@ -21,6 +21,12 @@ section{
    margin: 30px 10px;
 }
 
+/* For visitors who ask their device for less animation */
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+    .product-card img:hover { transform: none; }
+}
+
 /* #contact-section{
     background-color: beige;
 } */
