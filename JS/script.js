@@ -41,9 +41,13 @@ function createProductCard(product) {
     image.className = 'w-full h-64 object-contain rounded-md mb-4 hover:transition duration-300 ease-in-out transform hover:scale-110';
     imageLink.appendChild(image);
 
-    const name = document.createElement('h4');
-    name.className = 'text-xl font-semibold mb-2';
+    const name = document.createElement('h3');
+    name.className = 'text-xl font-semibold mb-1';
     name.textContent = product.name;
+
+    const detail = document.createElement('p');
+    detail.className = 'text-gray-600 mb-2';
+    detail.textContent = product.detail;
 
     const price = document.createElement('p');
     price.className = 'text-gray-700 mb-4';
@@ -65,7 +69,7 @@ function createProductCard(product) {
     actions.className = 'flex flex-wrap justify-center gap-2';
     actions.append(detailLink, addButton);
 
-    card.append(imageLink, name, price, actions);
+    card.append(imageLink, name, detail, price, actions);
 
     // The links and button work on their own; this makes the rest of the card clickable too.
     card.addEventListener('click', function (event) {

@@ -51,7 +51,7 @@
         <div class="container mx-auto px-4">
             <!-- Back Button -->
             <div class="mb-8">
-                <a href="products.html" class="w-24 p-2 font-bold text-black bg-white border-2 border-black rounded-lg transition-colors duration-300 ease-in-out hover:bg-black hover:text-white flex items-center">
+                <a id="backLink" href="products.html" class="w-24 p-2 font-bold text-black bg-white border-2 border-black rounded-lg transition-colors duration-300 ease-in-out hover:bg-black hover:text-white flex items-center">
                     <i class="fa-solid fa-arrow-left-long mr-2 ml-2"></i>Back
                 </a>
             </div>
@@ -63,19 +63,23 @@
             </div>
             <div id="productContent" class="hidden flex-col lg:flex-row items-center lg:items-start">
                 <!-- Carousel Container -->
-                <div class="relative w-full lg:w-1/2 flex items-center justify-center">
-                    <div class="carousel-container overflow-hidden relative w-full">
-                        <div class="carousel flex transition-transform duration-500 ease-in-out gap-5" style="width: 360%;" id="carousel">
+                <div class="w-full lg:w-1/2">
+                    <div class="overflow-hidden relative w-full">
+                        <div class="flex transition-transform duration-500 ease-in-out" id="carousel">
                             <!-- Slides will be populated here -->
                         </div>
-                        <button class="absolute top-1/2 -translate-y-1/2 bg-black text-white border-none p-2 cursor-pointer z-10 rounded-full w-10 h-10 left-4 lg:left-8" id="prevButton"><i class="fa-solid fa-chevron-left"></i></button>
-                        <button class="absolute top-1/2 -translate-y-1/2 bg-black text-white border-none p-2 cursor-pointer z-10 rounded-full w-10 h-10 right-4 lg:right-8" id="nextButton"><i class="fa-solid fa-chevron-right"></i></button>
+                        <button type="button" aria-label="Previous image" class="absolute top-1/2 transform -translate-y-1/2 bg-black text-white border-none p-2 cursor-pointer z-10 rounded-full w-10 h-10 disabled:opacity-50 left-4 lg:left-8" id="prevButton"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                        <button type="button" aria-label="Next image" class="absolute top-1/2 transform -translate-y-1/2 bg-black text-white border-none p-2 cursor-pointer z-10 rounded-full w-10 h-10 disabled:opacity-50 right-4 lg:right-8" id="nextButton"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
                     </div>
+                    <div id="thumbnails" class="flex justify-center gap-3 mt-4">
+                        <!-- Thumbnails will be populated here -->
+                    </div>
+                    <p id="imageStatus" role="status" class="sr-only"></p>
                 </div>
                 <!-- Product Details -->
                 <div class="lg:ml-8 mt-8 lg:mt-0 text-center lg:text-left lg:w-1/2">
                     <h1 id="productName" class="text-3xl font-bold mb-4">Product Name</h1>
-                    <h1 id="productDetail" class="text-2xl font-semibold mb-4">Product Detail</h1>
+                    <p id="productDetail" class="text-2xl font-semibold mb-4">Product Detail</p>
                     <p id="productPrice" class="text-xl font-semibold mb-4">Product Price</p>
                     <p id="productDescription" class="text-gray-700 mb-6">Product Description</p>
                     <div class="flex flex-wrap justify-center lg:justify-start gap-3">
@@ -83,6 +87,10 @@
                         <a id="buyNow" href="checkout.html" class="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-500 transition duration-300 ease-in-out">Buy Now</a>
                     </div>
                 </div>
+            </div>
+            <div id="relatedProducts" class="hidden mt-16">
+                <h2 class="text-3xl font-bold mb-8 text-left">You may also like</h2>
+                <div id="relatedGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
             </div>
         </div>
     </section>
@@ -105,7 +113,14 @@
             const carousel = document.getElementById('carousel');
             const prevButton = document.getElementById('prevButton');
             const nextButton = document.getElementById('nextButton');
+            const thumbnails = document.getElementById('thumbnails');
             let currentIndex = 0;
+
+            // Go back to the filtered list if the shopper came from it.
+            const listUrl = new URL('products.html', window.location.href).href;
+            if (document.referrer.split('?')[0] === listUrl) {
+                document.getElementById('backLink').href = document.referrer;
+            }
 
             const product = getProductFromUrl();
 
@@ -126,34 +141,64 @@
             document.getElementById('addToCart').dataset.addToCart = product.id;
             document.getElementById('buyNow').href = `checkout.html?id=${product.id}`;
 
-            // Populate carousel with images
-            product.images.forEach(image => {
-                const img = document.createElement('img');
-                img.src = image;
-                img.alt = 'Product Image';
-                img.classList.add('w-full', 'h-96', 'object-contain', 'rounded-md');
-                carousel.appendChild(img);
+            document.getElementById('relatedGrid').append(...getRelatedProducts(product, 3).map(createProductCard));
+            document.getElementById('relatedProducts').classList.remove('hidden');
+
+            // Populate carousel and thumbnails with images
+            product.images.forEach(function(image, index) {
+                const slide = document.createElement('img');
+                slide.src = image;
+                slide.alt = `${product.name}, image ${index + 1} of ${product.images.length}`;
+                slide.className = 'w-full flex-shrink-0 h-96 object-contain rounded-md';
+                carousel.appendChild(slide);
+
+                const thumbnail = document.createElement('button');
+                thumbnail.type = 'button';
+                thumbnail.setAttribute('aria-label', `Show image ${index + 1} of ${product.images.length}`);
+                thumbnail.className = 'w-16 h-16 p-1 bg-white border-2 rounded-md';
+                const picture = document.createElement('img');
+                picture.src = image;
+                picture.alt = '';
+                picture.className = 'w-full h-full object-contain';
+                thumbnail.appendChild(picture);
+                thumbnail.addEventListener('click', () => showImage(index));
+                thumbnails.appendChild(thumbnail);
             });
 
             function updateCarousel() {
-                const slideWidth = carousel.children[0].offsetWidth;
-                carousel.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+                carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
+                prevButton.disabled = currentIndex === 0;
+                nextButton.disabled = currentIndex === product.images.length - 1;
+                [...carousel.children].forEach((slide, index) => slide.setAttribute('aria-hidden', index !== currentIndex));
+                [...thumbnails.children].forEach(function(thumbnail, index) {
+                    const isCurrent = index === currentIndex;
+                    thumbnail.setAttribute('aria-current', isCurrent);
+                    thumbnail.classList.toggle('border-blue-600', isCurrent);
+                    thumbnail.classList.toggle('border-gray-300', !isCurrent);
+                });
             }
 
+            function showImage(index) {
+                currentIndex = index;
+                updateCarousel();
+                document.getElementById('imageStatus').textContent = `Image ${index + 1} of ${product.images.length}`;
+            }
+
+            // A disabled button can't keep keyboard focus, so pass it to the other arrow.
             prevButton.addEventListener('click', function() {
-                if (currentIndex > 0) {
-                    currentIndex--;
-                    updateCarousel();
+                showImage(currentIndex - 1);
+                if (prevButton.disabled) {
+                    nextButton.focus();
                 }
             });
 
             nextButton.addEventListener('click', function() {
-                if (currentIndex < carousel.children.length - 1) {
-                    currentIndex++;
-                    updateCarousel();
+                showImage(currentIndex + 1);
+                if (nextButton.disabled) {
+                    prevButton.focus();
                 }
             });
-            
+
             updateCarousel();
         });
     </script>
