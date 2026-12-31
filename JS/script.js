@@ -54,11 +54,22 @@ function createProductCard(product) {
     detailLink.className = 'bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-500 transition duration-300 ease-in-out';
     detailLink.textContent = 'View Details';
 
-    card.append(imageLink, name, price, detailLink);
+    const addButton = document.createElement('button');
+    addButton.type = 'button';
+    addButton.dataset.addToCart = product.id; // Handled in cart.js
+    addButton.className = 'bg-yellow-500 text-black py-2 px-4 rounded hover:bg-yellow-400 transition duration-300 ease-in-out';
+    addButton.textContent = 'Add to Cart';
+    addButton.setAttribute('aria-label', `Add ${product.name} to cart`);
 
-    // The links work on their own; this makes the rest of the card clickable too.
+    const actions = document.createElement('div');
+    actions.className = 'flex flex-wrap justify-center gap-2';
+    actions.append(detailLink, addButton);
+
+    card.append(imageLink, name, price, actions);
+
+    // The links and button work on their own; this makes the rest of the card clickable too.
     card.addEventListener('click', function (event) {
-        if (!event.target.closest('a')) {
+        if (!event.target.closest('a, button')) {
             window.location.href = detailUrl;
         }
     });
