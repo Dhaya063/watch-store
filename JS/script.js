@@ -26,13 +26,13 @@ if (menuToggle && mobileMenu) {
     });
 }
 
-// Contact form success message
+// Contact form. This is a demo, so nothing is sent.
 const contactForm = document.getElementById('contactForm');
 
 if (contactForm) {
     contactForm.addEventListener('submit', function (event) {
         event.preventDefault(); // Prevent actual form submission
-        document.getElementById('successMessage').classList.remove('hidden');
+        document.getElementById('contactMessage').textContent = 'Thanks for trying our demo form. Your message was not sent, because this store is a demonstration.';
         contactForm.reset();
     });
 }
