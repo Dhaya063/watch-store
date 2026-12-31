@@ -19,6 +19,7 @@ const PRODUCTS = [
         name: "G-Shock",
         detail: "Men | G-Shock",
         price: 15495,
+        keywords: "Casio", // Extra words for search, not shown on the page
         description: "Discover rugged durability and sleek style with the Casio G-Shock Men Analog-Digital watch. It is designed for formal and casual settings and features a robust resin case and mineral glass for enhanced durability. With 200m water resistance and reliable quartz movement, it's built to withstand various environments. The round dial in black with silver accents offers a modern analog-digital display, complemented by a comfortable resin bracelet in black and silver tones. Complete with unique features like an alarm, this timepiece ensures functionality and fashion-forward appeal for the modern man",
         images: [
             "assets/products/product2/Watch-2.jpg",
@@ -165,6 +166,56 @@ function matchesSearch(product, search) {
     return isWordMatch || compactName.startsWith(query.replace(/ /g, ''));
 }
 
+// Everyday words for the two main categories.
+const CATEGORY_WORDS = {
+    man: 'men', male: 'men', gents: 'men',
+    woman: 'women', female: 'women', ladies: 'women',
+};
+
+function useCategoryWords(search) {
+    return search.split(/\s+/).map(word => CATEGORY_WORDS[normalizeText(word)] || word).join(' ');
+}
+
+// Counts the typing mistakes between two words: a missing, extra, wrong or swapped letter is one each.
+function countTypos(a, b) {
+    const rows = [Array.from({ length: b.length + 1 }, (_, j) => j)];
+    for (let i = 1; i <= a.length; i++) {
+        rows[i] = [i];
+        for (let j = 1; j <= b.length; j++) {
+            const change = a[i - 1] === b[j - 1] ? 0 : 1;
+            rows[i][j] = Math.min(rows[i - 1][j] + 1, rows[i][j - 1] + 1, rows[i - 1][j - 1] + change);
+            if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+                rows[i][j] = Math.min(rows[i][j], rows[i - 2][j - 2] + 1);
+            }
+        }
+    }
+    return rows[a.length][b.length];
+}
+
+// Words of 4 to 6 letters may have one mistake and longer words two. Shorter words must be exact.
+function isSimilarWord(typed, word) {
+    const length = Math.min(typed.length, word.length);
+    const allowed = length < 4 ? 0 : length < 7 ? 1 : 2;
+    return word.startsWith(typed) || countTypos(typed, word) <= allowed;
+}
+
+// Compares names, collections and categories only. Descriptions would add unrelated watches.
+function isSimilarProduct(product, search) {
+    const query = normalizeText(search);
+    if (!query) {
+        return false;
+    }
+    const collection = product.detail.split('|')[1];
+    const words = normalizeText([product.name, product.detail, `${getCategory(product)}s watches`, product.keywords || ''].join(' ')).split(' ');
+    const joinedNames = [product.name, collection].map(name => normalizeText(name).replace(/ /g, '')); // e.g. "snowstar"
+    return query.split(' ').every(term => words.some(word => isSimilarWord(term, word)))
+        || joinedNames.some(name => isSimilarWord(query.replace(/ /g, ''), name));
+}
+
+function hasExactMatch(search) {
+    return PRODUCTS.some(product => matchesSearch(product, useCategoryWords(search)));
+}
+
 // Keys match the option values of the price menu in products.html.
 const PRICE_RANGES = {
     'under-25000': price => price < 25000,
@@ -180,9 +231,12 @@ const SORT_ORDERS = {
 };
 
 // Empty choices are ignored. Without a sort choice, products stay in catalogue order.
+// Similar names are used only when nothing in the catalogue matches the search exactly.
 function findProducts({ search = '', category = '', price = '', sort = '' }) {
+    const words = useCategoryWords(search);
+    const isMatch = hasExactMatch(search) ? matchesSearch : isSimilarProduct;
     const products = PRODUCTS.filter(function (product) {
-        return matchesSearch(product, search)
+        return isMatch(product, words)
             && (!category || isInCategory(product, category))
             && (!price || PRICE_RANGES[price](product.price));
     });
