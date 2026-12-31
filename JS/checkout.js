@@ -42,6 +42,26 @@ function createOrderRow(line) {
     return row;
 }
 
+// Orders of three or more watches fold on phones and tablets, where the form sits below the summary.
+const isWideScreen = window.matchMedia('(min-width: 1024px)');
+
+function foldOrder() {
+    const count = getOrderLines().length;
+    const label = document.getElementById('orderFoldLabel');
+    const canFold = count > 2 && !isWideScreen.matches;
+    label.textContent = `Show all ${count} watches`;
+    if (canFold === label.classList.contains('hidden')) { // Changed, so don't close a list the shopper opened
+        label.classList.toggle('hidden', !canFold);
+        document.getElementById('orderFold').open = !canFold;
+    }
+}
+
+function showTotals(lines) {
+    document.querySelectorAll('[data-order-total]').forEach(function (total) {
+        total.textContent = formatPrice(getSubtotal(lines)); // No shipping or tax
+    });
+}
+
 function renderOrder() {
     if (orderPlaced) {
         return; // Keep the completed order on screen after the cart is emptied
@@ -54,9 +74,10 @@ function renderOrder() {
     checkoutContent.classList.toggle('flex', !isEmpty);
 
     document.getElementById('checkoutItems').replaceChildren(...lines.map(createOrderRow));
-    const subtotal = formatPrice(getSubtotal(lines));
-    document.getElementById('checkoutSubtotal').textContent = subtotal;
-    document.getElementById('checkoutTotal').textContent = subtotal; // No shipping or tax
+    document.getElementById('checkoutCount').textContent = formatItemCount(lines);
+    document.getElementById('checkoutSubtotal').textContent = formatPrice(getSubtotal(lines));
+    showTotals(lines);
+    foldOrder();
 }
 
 // Text fields need a letter from any language, so Hindi or Tamil names and "Flat 4/B, 2nd Cross" all pass.
@@ -135,5 +156,8 @@ checkoutForm.addEventListener('submit', function(event) {
     successMessage.focus();
 });
 
+document.getElementById('editCart').classList.toggle('hidden', isBuyNow);
+document.getElementById('buyNowNote').classList.toggle('hidden', !isBuyNow);
+isWideScreen.addEventListener('change', foldOrder);
 document.addEventListener('cartchange', renderOrder);
 renderOrder();
