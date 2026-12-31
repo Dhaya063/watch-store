@@ -9,6 +9,7 @@ body{
     flex-direction: column;
     overflow-y: auto; 
     height: 100vh;
+    overflow-wrap: break-word; /* Long words must not push the page sideways when text is enlarged */
 }
 
 footer {
