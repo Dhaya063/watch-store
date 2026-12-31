@@ -3,8 +3,8 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title>Minute Masters</title>
-        <meta name="description" content="Contact Us Page">
+        <title>Demo Checkout | Minute Masters</title>
+        <meta name="description" content="Minute Masters demo checkout">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <!-- Tailwind CSS Link -->
         <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
@@ -22,22 +22,22 @@
         <!-- <div class="flex items-center">
             <img class="h-20 w-auto" src="assets/logo/Minute-Masters-Logo.png" alt="Minute Masters Logo">
         </div> -->
+         <!-- Cart Icon with Notification -->
+         <a href="cart.html" id="cartLink" aria-label="Cart" class="relative ml-auto mr-6 md:order-last md:ml-4 md:mr-2 hover:text-yellow-300">
+            <i class="fas fa-shopping-cart text-2xl"></i>
+            <span id="cartCount" class="absolute -top-2 left-4 bg-red-600 text-white text-xs font-bold rounded-full h-5 px-1 flex items-center justify-center" style="min-width: 1.25rem;">0</span>
+        </a>
          <!-- Burger Menu Icon -->
          <div class="block md:hidden">
             <button id="menuToggle" class="text-white text-2xl">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
-        <nav class=" md:flex text-lg font-semibold items-center hidden">
+        <nav class="md:flex md:ml-auto text-lg font-semibold items-center hidden">
             <a href="index.html" class="text-white hover:text-yellow-300 mx-4">Home</a>
             <a href="products.html" class="text-white hover:text-yellow-300 mx-4 bg-gray-800 px-2 py-1 rounded-lg">Products</a>
             <a href="about.html" class="text-white hover:text-yellow-300 mx-4">About</a>
             <a href="contact.html" class="text-white hover:text-yellow-300 mx-4">Contact</a>
-            <!-- Cart Icon with Notification -->
-            <!-- <a href="cart.html" class="relative mx-4">
-                <i class="fas fa-shopping-cart text-white text-2xl"></i>
-                <span id="cartCount" class="absolute top-0 right-0 transform -translate-x-1/2 -translate-y-1/2 bg-red-600 text-white text-xs font-bold rounded-full h-4 w-4 flex items-center justify-center">0</span>
-            </a> -->
         </nav>
 
 
@@ -54,76 +54,55 @@
     <!-- Checkout Section -->
     <section class="py-16 flex-grow">
         <div class="container mx-auto px-4">
-            <!-- Shown when the address has no valid product ID -->
+            <!-- Shown when the cart is empty or the address has an unknown product ID -->
             <div id="checkoutEmpty" class="hidden text-center">
-                <h2 class="text-3xl font-bold mb-4">No watch selected</h2>
-                <p class="text-gray-700 mb-6">Choose a watch and select Buy Now to check out.</p>
+                <h2 class="text-3xl font-bold mb-4">Nothing to check out</h2>
+                <p class="text-gray-700 mb-6">Add a watch to your cart, or select Buy Now on a watch.</p>
                 <a href="products.html" class="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-500 transition duration-300 ease-in-out">View all products</a>
             </div>
+            <div id="demoNotice" class="hidden mb-8 p-4 bg-yellow-100 border border-yellow-500 text-black rounded-lg">
+                <strong>DEMO CHECKOUT.</strong> This store is a demonstration. No payment is taken, no watch is shipped, and the details you type are not saved or sent.
+            </div>
             <div id="checkoutContent" class="hidden flex-col lg:flex-row">
-                <!-- Product Details -->
+                <!-- Order Summary -->
                 <div class="lg:w-1/2 bg-white p-6 rounded-lg shadow-md">
-                    <h2 class="text-2xl font-bold mb-4">Product Details</h2>
-                    <div id="checkoutProductDetails" class="flex flex-col items-center lg:items-start">
-                        <img id="checkoutImage" alt="" class="w-full h-64 object-contain mb-4 rounded-md shadow-md">
-                        <h3 id="checkoutName" class="text-xl font-semibold mb-2"></h3>
-                        <p id="checkoutDetail" class="mb-2"></p>
-                        <p id="checkoutPrice" class="font-semibold mb-4"></p>
-                        <p id="checkoutDescription"></p>
+                    <h2 class="text-2xl font-bold mb-4">Order Summary</h2>
+                    <div id="checkoutItems" class="space-y-4">
+                        <!-- Order items will be populated here -->
+                    </div>
+                    <div class="mt-6 text-lg">
+                        <div class="flex justify-between mb-2"><span>Subtotal</span><span id="checkoutSubtotal"></span></div>
+                        <div class="flex justify-between font-semibold border-t border-gray-300 pt-2"><span>Total</span><span id="checkoutTotal"></span></div>
                     </div>
                 </div>
-                
-                <!-- Payment Details -->
+
+                <!-- Demo Order Details -->
                 <div class="lg:w-1/2 lg:pl-8 mt-8 lg:mt-0">
                     <div class="bg-white p-6 rounded-lg shadow-md">
-                        <h2 class="text-2xl font-bold mb-4">Payment Details</h2>
-                        <form id="paymentForm" class="space-y-4">
+                        <h2 class="text-2xl font-bold mb-4">Demo Order Details</h2>
+                        <form id="checkoutForm" class="space-y-4">
                             <!-- Full Name Field -->
                             <div>
-                                <label for="full_name" class="block text-gray-700 font-semibold mb-2">Full Name (as displayed on card)</label>
+                                <label for="full_name" class="block text-gray-700 font-semibold mb-2">Full Name</label>
                                 <input type="text" id="full_name" class="w-full border border-gray-300 rounded-lg p-3 shadow-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition duration-200" placeholder="Your Name" required>
                                 <p class="text-red-500 text-sm hidden" id="nameError">Name is required.</p>
                             </div>
                             
-                            <!-- Card Number Field -->
+                            <!-- Delivery Address Field -->
                             <div>
-                                <label for="card-number-input" class="block text-gray-700 font-semibold mb-2">Card Number</label>
-                                <input type="text" id="card-number-input" class="w-full border border-gray-300 rounded-lg p-3 shadow-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition duration-200" placeholder="xxxx-xxxx-xxxx-xxxx" maxlength="19" required>
-                                <p class="text-red-500 text-sm hidden" id="cardNumberError">Please enter a valid card number.</p>
-                            </div>
-
-                            <!-- Expiry Date and CVV -->
-                            <div class="flex space-x-4">
-                                <div class="w-1/2">
-                                    <label for="card-expiration-input" class="block text-gray-700 font-semibold mb-2">Expiry Date (MM/YY)</label>
-                                    <input type="text" id="card-expiration-input" maxlength="5" class="w-full border border-gray-300 rounded-lg p-3 shadow-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition duration-200" placeholder="MM/YY" required>
-                                    <p class="text-red-500 text-sm hidden" id="expiryDateError">Invalid expiry date. It must be a future date.</p>
-                                </div>
-                                
-                                <div class="w-1/2">
-                                    <label for="cvv" class="block text-gray-700 font-semibold mb-2">CVV</label>
-                                    <input type="text" id="cvv" class="w-full border border-gray-300 rounded-lg p-3 shadow-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition duration-200" placeholder="123" maxlength="3" required>
-                                    <p class="text-red-500 text-sm hidden" id="cvvError">CVV must be exactly 3 digits.</p>
-                                </div>
-                            </div>
-
-                            <!-- Billing Address Field -->
-                            <div>
-                                <label for="address" class="block text-gray-700 font-semibold mb-2">Billing Address</label>
+                                <label for="address" class="block text-gray-700 font-semibold mb-2">Delivery Address</label>
                                 <input type="text" id="address" class="w-full border border-gray-300 rounded-lg p-3 shadow-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition duration-200" placeholder="1234 Main St" required>
                                 <p class="text-red-500 text-sm hidden" id="addressError">Address is required.</p>
                             </div>
                             
-                            <!-- Pay Button -->
-                            <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-500 transition duration-300 ease-in-out w-full">Pay Now</button>
+                            <!-- Order Button -->
+                            <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-500 transition duration-300 ease-in-out w-full">Place Demo Order</button>
                         </form>
                         
-                        <!-- Total Amount -->
-                        <p id="totalAmount" class="mt-4 text-lg font-semibold">Total: ₹0.00</p>
-                        
                         <!-- Success Message -->
-                        <div id="paymentSuccessMessage" class="hidden my-64 p-4 bg-green-100 border border-green-400 text-green-700 rounded">
-                            Payment successful! Thank you for your purchase.
+                        <div id="orderSuccessMessage" tabindex="-1" class="hidden p-4 bg-green-100 border border-green-400 text-green-700 rounded focus:outline-none">
+                            <p class="mb-4">Demo order complete. No payment was taken and nothing will be shipped.</p>
+                            <a href="products.html" class="font-semibold underline">Continue shopping</a>
                         </div>
                     </div>
                 </div>
@@ -140,103 +119,109 @@
 
     <!-- JavaScript File Link -->
     <script src="JS/products.js"></script>
+    <script src="JS/cart.js"></script>
     <script src="JS/script.js"></script>
-    <!-- JavaScript to Handle Payment and Validation -->
+    <!-- JavaScript to Show the Order and Handle the Demo Form -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            const totalAmountElement = document.getElementById('totalAmount');
-            const paymentSuccessMessage = document.getElementById('paymentSuccessMessage');
-            
-            const product = getProductFromUrl();
+            // checkout.html?id=movado is Buy Now for one watch; without an ID, the whole cart is checked out.
+            const isBuyNow = new URLSearchParams(window.location.search).has('id');
+            const checkoutContent = document.getElementById('checkoutContent');
+            const checkoutForm = document.getElementById('checkoutForm');
+            const fullName = document.getElementById('full_name');
+            const address = document.getElementById('address');
+            let orderPlaced = false;
 
-            if (!product) {
-                document.getElementById('checkoutEmpty').classList.remove('hidden');
-                return;
+            function getOrderLines() {
+                if (isBuyNow) {
+                    const product = getProductFromUrl();
+                    return product ? getCartLines([{ id: product.id, quantity: 1 }]) : [];
+                }
+                return getCartLines(readCart());
             }
 
-            const checkoutContent = document.getElementById('checkoutContent');
-            checkoutContent.classList.remove('hidden');
-            checkoutContent.classList.add('flex');
+            function createOrderRow(line) {
+                const row = document.createElement('div');
+                row.className = 'flex items-center space-x-4';
 
-            // Populate product details
-            const checkoutImage = document.getElementById('checkoutImage');
-            checkoutImage.src = product.images[0];
-            checkoutImage.alt = product.name;
-            document.getElementById('checkoutName').textContent = product.name;
-            document.getElementById('checkoutDetail').textContent = product.detail;
-            document.getElementById('checkoutPrice').textContent = formatPrice(product.price);
-            document.getElementById('checkoutDescription').textContent = product.description;
+                const image = document.createElement('img');
+                image.src = line.product.images[0];
+                image.alt = '';
+                image.className = 'w-24 h-24 object-contain rounded-md';
 
-            // Update the total amount
-            totalAmountElement.textContent = `Total: ${formatPrice(product.price)}`;
+                const info = document.createElement('div');
+                info.className = 'flex-1';
+                const name = document.createElement('h3');
+                name.className = 'text-xl font-semibold';
+                name.textContent = line.product.name;
+                const detail = document.createElement('p');
+                detail.textContent = line.product.detail;
+                const quantity = document.createElement('p');
+                quantity.className = 'text-gray-700';
+                quantity.textContent = `${line.quantity} × ${formatPrice(line.product.price)}`;
+                const total = document.createElement('p');
+                total.className = 'font-semibold';
+                total.textContent = formatPrice(line.total);
+                info.append(name, detail, quantity, total);
 
-            // Real-time validation
-            const fullName = document.getElementById('full_name');
-            const cardNumber = document.getElementById('card-number-input');
-            const expiryDate = document.getElementById('card-expiration-input');
-            const cvv = document.getElementById('cvv');
-            const address = document.getElementById('address');
-    
-            fullName.addEventListener('input', () => {
-                document.getElementById('nameError').classList.toggle('hidden', fullName.value.trim() !== '');
-            });
-    
-            cardNumber.addEventListener('input', () => {
-                cardNumber.value = cardNumber.value.replace(/\D/g, '').replace(/(\d{4})(?=\d)/g, '$1-'); // Format as xxxx-xxxx-xxxx-xxxx
-                const cardNumberValid = /^\d{4}-\d{4}-\d{4}-\d{4}$/.test(cardNumber.value);
-                document.getElementById('cardNumberError').classList.toggle('hidden', cardNumberValid);
-            });
-    
-            expiryDate.addEventListener('input', () => {
-                expiryDate.value = expiryDate.value.replace(/\D/g, '').replace(/(\d{2})(\d{2})/, '$1/$2'); // Format as MM/YY
-                const expiryDateValid = /^(0[1-9]|1[0-2])\/[0-9]{2}$/.test(expiryDate.value);
-                document.getElementById('expiryDateError').classList.toggle('hidden', expiryDateValid);
-            });
-    
-            cvv.addEventListener('input', () => {
-                cvv.value = cvv.value.replace(/\D/g, ''); // Only allow digits
-                const cvvValid = /^\d{3}$/.test(cvv.value);
-                document.getElementById('cvvError').classList.toggle('hidden', cvvValid);
-            });
-    
-            address.addEventListener('input', () => {
-                document.getElementById('addressError').classList.toggle('hidden', address.value.trim() !== '');
-            });
-    
-            // Payment form submission
-            document.getElementById('paymentForm').addEventListener('submit', function(event) {
-                event.preventDefault();
-    
-                // Check if all fields are valid
-                if (
-                    fullName.value.trim() !== '' &&
-                    /^\d{4}-\d{4}-\d{4}-\d{4}$/.test(cardNumber.value) &&
-                    /^(0[1-9]|1[0-2])\/[0-9]{2}$/.test(expiryDate.value) &&
-                    /^\d{3}$/.test(cvv.value) &&
-                    address.value.trim() !== ''
-                ) {
-                    // Hide the form and display success message
-                    this.style.display = 'none';
-                    paymentSuccessMessage.classList.remove('hidden');
-                } else {
-                    // Show appropriate error messages
-                    if (fullName.value.trim() === '') {
-                        document.getElementById('nameError').classList.remove('hidden');
-                    }
-                    if (!/^\d{4}-\d{4}-\d{4}-\d{4}$/.test(cardNumber.value)) {
-                        document.getElementById('cardNumberError').classList.remove('hidden');
-                    }
-                    if (!/^(0[1-9]|1[0-2])\/[0-9]{2}$/.test(expiryDate.value)) {
-                        document.getElementById('expiryDateError').classList.remove('hidden');
-                    }
-                    if (!/^\d{3}$/.test(cvv.value)) {
-                        document.getElementById('cvvError').classList.remove('hidden');
-                    }
-                    if (address.value.trim() === '') {
-                        document.getElementById('addressError').classList.remove('hidden');
-                    }
+                row.append(image, info);
+                return row;
+            }
+
+            function renderOrder() {
+                if (orderPlaced) {
+                    return; // Keep the completed order on screen after the cart is emptied
                 }
+                const lines = getOrderLines();
+                const isEmpty = lines.length === 0;
+                document.getElementById('checkoutEmpty').classList.toggle('hidden', !isEmpty);
+                document.getElementById('demoNotice').classList.toggle('hidden', isEmpty);
+                checkoutContent.classList.toggle('hidden', isEmpty);
+                checkoutContent.classList.toggle('flex', !isEmpty);
+
+                document.getElementById('checkoutItems').replaceChildren(...lines.map(createOrderRow));
+                const subtotal = formatPrice(getSubtotal(lines));
+                document.getElementById('checkoutSubtotal').textContent = subtotal;
+                document.getElementById('checkoutTotal').textContent = subtotal; // No shipping or tax
+            }
+
+            // Shows or hides a field's error and returns whether the field is filled in.
+            function validateField(field, errorId) {
+                const isValid = field.value.trim() !== '';
+                document.getElementById(errorId).classList.toggle('hidden', isValid);
+                return isValid;
+            }
+
+            fullName.addEventListener('input', () => validateField(fullName, 'nameError'));
+            address.addEventListener('input', () => validateField(address, 'addressError'));
+
+            checkoutForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                const nameValid = validateField(fullName, 'nameError');
+                const addressValid = validateField(address, 'addressError');
+                if (!nameValid || !addressValid) {
+                    (nameValid ? address : fullName).focus();
+                    return;
+                }
+
+                renderOrder(); // Use the latest cart in case another tab changed it
+                if (getOrderLines().length === 0) {
+                    return;
+                }
+
+                orderPlaced = true;
+                if (!isBuyNow) {
+                    clearCart();
+                }
+                checkoutForm.reset();
+                checkoutForm.classList.add('hidden');
+                const successMessage = document.getElementById('orderSuccessMessage');
+                successMessage.classList.remove('hidden');
+                successMessage.focus();
             });
+
+            document.addEventListener('cartchange', renderOrder);
+            renderOrder();
         });
     </script>
 </body>
