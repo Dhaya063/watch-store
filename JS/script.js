@@ -1,139 +1,75 @@
-// Form Success Message
-document.getElementById('contactForm').addEventListener('submit', function(event) {
-    event.preventDefault(); // Prevent actual form submission
+// Shared behaviour for every page. Each part runs only if its elements are on the page.
 
-    // Show success message
-    document.getElementById('successMessage').classList.remove('hidden');
-    document.getElementById('contactForm').reset(); // Optional: Clear the form fields
-});
+// Mobile menu
+const menuToggle = document.getElementById('menuToggle');
+const mobileMenu = document.getElementById('mobileMenu');
 
-// Product Detail Page - Storing Product Data
-document.querySelectorAll('.product-card').forEach(card => {
-    card.addEventListener('click', function () {
-        const productName = card.dataset.name;
-        const productPrice = card.dataset.price;
-        const productImages = JSON.parse(card.dataset.images);
-        const productDescription = card.dataset.description;
-        const productDetail = card.dataset.detail;
-
-        // Store product data in local storage
-        localStorage.setItem('productName', productName);
-        localStorage.setItem('productDetail', productDetail);
-        localStorage.setItem('productPrice', productPrice);
-        localStorage.setItem('productImages', JSON.stringify(productImages));
-        localStorage.setItem('productDescription', productDescription);
-
-        // Redirect to the product detail page
-        window.location.href = 'product-detail.html';
+if (menuToggle && mobileMenu) {
+    menuToggle.addEventListener('click', function () {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        const icon = menuToggle.querySelector('i');
+        icon.classList.toggle('fa-bars', isHidden);
+        icon.classList.toggle('fa-times', !isHidden);
     });
+}
+
+// Contact form success message
+const contactForm = document.getElementById('contactForm');
+
+if (contactForm) {
+    contactForm.addEventListener('submit', function (event) {
+        event.preventDefault(); // Prevent actual form submission
+        document.getElementById('successMessage').classList.remove('hidden');
+        contactForm.reset();
+    });
+}
+
+// Product cards
+function createProductCard(product) {
+    const detailUrl = `product-detail.html?id=${product.id}`;
+
+    const card = document.createElement('div');
+    card.className = 'bg-white p-6 rounded-lg shadow-lg product-card text-center cursor-pointer';
+
+    const imageLink = document.createElement('a');
+    imageLink.href = detailUrl;
+    imageLink.className = 'product-link';
+
+    const image = document.createElement('img');
+    image.src = product.images[0];
+    image.alt = product.name;
+    image.className = 'w-full h-64 object-contain rounded-md mb-4 hover:transition duration-300 ease-in-out transform hover:scale-110';
+    imageLink.appendChild(image);
+
+    const name = document.createElement('h4');
+    name.className = 'text-xl font-semibold mb-2';
+    name.textContent = product.name;
+
+    const price = document.createElement('p');
+    price.className = 'text-gray-700 mb-4';
+    price.textContent = formatPrice(product.price);
+
+    const detailLink = document.createElement('a');
+    detailLink.href = detailUrl;
+    detailLink.className = 'bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-500 transition duration-300 ease-in-out';
+    detailLink.textContent = 'View Details';
+
+    card.append(imageLink, name, price, detailLink);
+
+    // The links work on their own; this makes the rest of the card clickable too.
+    card.addEventListener('click', function (event) {
+        if (!event.target.closest('a')) {
+            window.location.href = detailUrl;
+        }
+    });
+
+    return card;
+}
+
+// Fills every grid that has a data-products attribute:
+// "all" shows the whole catalogue, a comma-separated list of IDs shows those products in order.
+document.querySelectorAll('[data-products]').forEach(function (grid) {
+    const ids = grid.dataset.products;
+    const products = ids === 'all' ? PRODUCTS : ids.split(',').map(findProduct).filter(Boolean);
+    grid.append(...products.map(createProductCard));
 });
-
-// Product Detail Page - Displaying Product Data
-// document.addEventListener('DOMContentLoaded', function() {
-//     const productName = localStorage.getItem('productName');
-//     const productDetail = localStorage.getItem('productDetail');
-//     const productPrice = localStorage.getItem('productPrice');
-//     const productImages = JSON.parse(localStorage.getItem('productImages'));
-//     const productDescription = localStorage.getItem('productDescription');
-
-//     if (productName) {
-//         document.getElementById('productName').textContent = productName;
-//         document.getElementById('productDetail').textContent = productDetail;
-//         document.getElementById('productPrice').textContent = productPrice;
-//         document.getElementById('productDescription').textContent = productDescription;
-
-//         // Populate carousel with images
-//         const carousel = document.getElementById('carousel');
-//         productImages.forEach(image => {
-//             const img = document.createElement('img');
-//             img.src = image;
-//             img.alt = 'Product Image';
-//             img.classList.add('w-full', 'h-96', 'object-contain', 'rounded-md');
-//             carousel.appendChild(img);
-//         });
-        
-//         // Carousel navigation
-//         const prevButton = document.getElementById('prevButton');
-//         const nextButton = document.getElementById('nextButton');
-//         let currentIndex = 0;
-
-//         function updateCarousel() {
-//             const slideWidth = carousel.children[0].offsetWidth;
-//             carousel.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
-//         }
-
-//         prevButton.addEventListener('click', function() {
-//             if (currentIndex > 0) {
-//                 currentIndex--;
-//                 updateCarousel();
-//             }
-//         });
-
-//         nextButton.addEventListener('click', function() {
-//             if (currentIndex < carousel.children.length - 1) {
-//                 currentIndex++;
-//                 updateCarousel();
-//             }
-//         });
-
-//         updateCarousel();
-//     }
-
-//     // Update cart notification count
-//     function updateCartNotification() {
-//         const cart = JSON.parse(localStorage.getItem('cartItems')) || [];
-//         document.getElementById('cartCount').textContent = cart.length;
-//     }
-
-//     updateCartNotification();
-// });
-
-// Cart Page - Displaying Cart Items
-// document.addEventListener('DOMContentLoaded', function() {
-//     const cartItemsContainer = document.getElementById('cartItems');
-//     const cartTotal = document.getElementById('cartTotal');
-//     const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
-
-//     if (cartItems.length === 0) {
-//         cartItemsContainer.innerHTML = '<p class="text-center text-gray-600">Your cart is empty.</p>';
-//     } else {
-//         let total = 0;
-//         cartItems.forEach((item, index) => {
-//             const itemDiv = document.createElement('div');
-//             itemDiv.classList.add('bg-white', 'p-4', 'rounded-lg', 'shadow-md', 'flex', 'justify-between', 'items-center');
-//             itemDiv.innerHTML = `
-//                 <div>
-//                     <h3 class="text-xl font-semibold">${item.name}</h3>
-//                     <p class="text-gray-600">$${item.price}</p>
-//                 </div>
-//                 <button class="bg-red-600 text-white py-1 px-3 rounded hover:bg-red-500" onclick="removeItem(${index})">Remove</button>
-//             `;
-//             cartItemsContainer.appendChild(itemDiv);
-//             total += parseFloat(item.price);
-//         });
-//         cartTotal.textContent = `Total: $${total.toFixed(2)}`;
-//     }
-
-//     window.removeItem = function(index) {
-//         const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
-//         cartItems.splice(index, 1);
-//         localStorage.setItem('cartItems', JSON.stringify(cartItems));
-//         location.reload(); // Reload the page to update the cart
-//     };
-// });
-
-
-// document.getElementById('menuToggle').addEventListener('click', function() {
-//     const mobileMenu = document.getElementById('mobileMenu');
-//     const icon = this.querySelector('i');
-    
-//     if (mobileMenu.classList.contains('hidden')) {
-//         mobileMenu.classList.remove('hidden');
-//         icon.classList.remove('fa-bars');
-//         icon.classList.add('fa-times');
-//     } else {
-//         mobileMenu.classList.add('hidden');
-//         icon.classList.remove('fa-times');
-//         icon.classList.add('fa-bars');
-//     }
-// });

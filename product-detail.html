@@ -55,7 +55,13 @@
                     <i class="fa-solid fa-arrow-left-long mr-2 ml-2"></i>Back
                 </a>
             </div>
-            <div class="flex flex-col lg:flex-row items-center lg:items-start">
+            <!-- Shown when the address has no valid product ID -->
+            <div id="productNotFound" class="hidden text-center">
+                <h2 class="text-3xl font-bold mb-4">Watch not found</h2>
+                <p class="text-gray-700 mb-6">We couldn't find that watch. Please choose one from our collection.</p>
+                <a href="products.html" class="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-500 transition duration-300 ease-in-out">View all products</a>
+            </div>
+            <div id="productContent" class="hidden flex-col lg:flex-row items-center lg:items-start">
                 <!-- Carousel Container -->
                 <div class="relative w-full lg:w-1/2 flex items-center justify-center">
                     <div class="carousel-container overflow-hidden relative w-full">
@@ -72,7 +78,7 @@
                     <h1 id="productDetail" class="text-2xl font-semibold mb-4">Product Detail</h1>
                     <p id="productPrice" class="text-xl font-semibold mb-4">Product Price</p>
                     <p id="productDescription" class="text-gray-700 mb-6">Product Description</p>
-                    <a href="checkout.html" class="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-500 transition duration-300 ease-in-out">Buy Now</a>
+                    <a id="buyNow" href="checkout.html" class="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-500 transition duration-300 ease-in-out">Buy Now</a>
                 </div>
             </div>
         </div>
@@ -86,6 +92,7 @@
     </footer>
 
     <!-- JavaScript File Link -->
+    <script src="JS/products.js"></script>
     <script src="JS/script.js"></script>
     
     <!-- JavaScript to Populate Product Details and Carousel -->
@@ -96,19 +103,26 @@
             const nextButton = document.getElementById('nextButton');
             let currentIndex = 0;
 
-            const productName = localStorage.getItem('productName');
-            const productDetail = localStorage.getItem('productDetail');
-            const productPrice = localStorage.getItem('productPrice');
-            const productImages = JSON.parse(localStorage.getItem('productImages'));
-            const productDescription = localStorage.getItem('productDescription');
+            const product = getProductFromUrl();
 
-            document.getElementById('productName').textContent = productName;
-            document.getElementById('productDetail').textContent = productDetail;
-            document.getElementById('productPrice').textContent = productPrice;
-            document.getElementById('productDescription').textContent = productDescription;
+            if (!product) {
+                document.getElementById('productNotFound').classList.remove('hidden');
+                return;
+            }
+
+            const productContent = document.getElementById('productContent');
+            productContent.classList.remove('hidden');
+            productContent.classList.add('flex');
+
+            document.title = `${product.name} | Minute Masters`;
+            document.getElementById('productName').textContent = product.name;
+            document.getElementById('productDetail').textContent = product.detail;
+            document.getElementById('productPrice').textContent = formatPrice(product.price);
+            document.getElementById('productDescription').textContent = product.description;
+            document.getElementById('buyNow').href = `checkout.html?id=${product.id}`;
 
             // Populate carousel with images
-            productImages.forEach(image => {
+            product.images.forEach(image => {
                 const img = document.createElement('img');
                 img.src = image;
                 img.alt = 'Product Image';
@@ -136,21 +150,6 @@
             });
             
             updateCarousel();
-        });
-
-        document.getElementById('menuToggle').addEventListener('click', function() {
-            const mobileMenu = document.getElementById('mobileMenu');
-            const icon = this.querySelector('i');
-            
-            if (mobileMenu.classList.contains('hidden')) {
-                mobileMenu.classList.remove('hidden');
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-times');
-            } else {
-                mobileMenu.classList.add('hidden');
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
-            }
         });
     </script>
 </body>
