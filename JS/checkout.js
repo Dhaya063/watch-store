@@ -3,8 +3,7 @@
 const isBuyNow = new URLSearchParams(window.location.search).has('id');
 const checkoutContent = document.getElementById('checkoutContent');
 const checkoutForm = document.getElementById('checkoutForm');
-const fullName = document.getElementById('full_name');
-const address = document.getElementById('address');
+const placeOrder = document.getElementById('placeOrder');
 let orderPlaced = false;
 
 function getOrderLines() {
@@ -60,22 +59,63 @@ function renderOrder() {
     document.getElementById('checkoutTotal').textContent = subtotal; // No shipping or tax
 }
 
-// Shows or hides a field's error and returns whether the field is filled in.
-function validateField(field, errorId) {
-    const isValid = field.value.trim() !== '';
-    document.getElementById(errorId).classList.toggle('hidden', isValid);
+// Text fields need a letter from any language, so Hindi or Tamil names and "Flat 4/B, 2nd Cross" all pass.
+function isText(value, min, max) {
+    return value.length >= min && value.length <= max && /\p{L}/u.test(value);
+}
+
+function isPinCode(value) {
+    return /^[1-9]\d{5}$/.test(value.replace(/[\s-]/g, ''));
+}
+
+// Keyed by field ID. The limits are loose on purpose, so real addresses are not refused.
+const FIELD_RULES = {
+    fullName: { isValid: value => isText(value, 2, 80), message: 'Enter your full name.', max: 80 },
+    address: { isValid: value => isText(value, 5, 200), message: 'Enter your house number, street and area.', max: 200 },
+    city: { isValid: value => isText(value, 2, 60), message: 'Enter your city.', max: 60 },
+    state: { isValid: value => isText(value, 2, 60), message: 'Enter your state.', max: 60 },
+    pinCode: { isValid: isPinCode, message: 'Enter a 6-digit PIN code, such as 560001.' },
+};
+const fields = Object.keys(FIELD_RULES).map(id => document.getElementById(id));
+
+// Removes extra spaces but keeps the line breaks of a longer address.
+function getValue(field) {
+    return field.value.trim().replace(/[^\S\n]+/g, ' ');
+}
+
+// Shows or clears a field's error and returns whether the field is valid.
+function validateField(field) {
+    const rule = FIELD_RULES[field.id];
+    const value = getValue(field);
+    const isValid = rule.isValid(value);
+    const message = value.length > rule.max ? `Use ${rule.max} characters or fewer.` : rule.message;
+    document.getElementById(`${field.id}Error`).textContent = isValid ? '' : message;
+    field.setAttribute('aria-invalid', !isValid);
+    field.classList.toggle('border-red-700', !isValid);
+    field.classList.toggle('border-gray-500', isValid);
     return isValid;
 }
 
-fullName.addEventListener('input', () => validateField(fullName, 'nameError'));
-address.addEventListener('input', () => validateField(address, 'addressError'));
+fields.forEach(function (field) {
+    // Check on leaving a filled field. Submitting checks every field itself.
+    field.addEventListener('blur', function (event) {
+        if (getValue(field) && event.relatedTarget !== placeOrder) {
+            validateField(field);
+        }
+    });
+    // Once an error is showing, clear it as soon as the entry is corrected.
+    field.addEventListener('input', function () {
+        if (field.getAttribute('aria-invalid') === 'true') {
+            validateField(field);
+        }
+    });
+});
 
 checkoutForm.addEventListener('submit', function(event) {
     event.preventDefault();
-    const nameValid = validateField(fullName, 'nameError');
-    const addressValid = validateField(address, 'addressError');
-    if (!nameValid || !addressValid) {
-        (nameValid ? address : fullName).focus();
+    const invalidFields = fields.filter(field => !validateField(field));
+    if (invalidFields.length > 0) {
+        invalidFields[0].focus();
         return;
     }
 
