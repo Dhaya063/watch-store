@@ -17,7 +17,7 @@ function getOrderItems() {
 
 function createOrderRow(line) {
     const row = document.createElement('div');
-    row.className = 'flex items-center space-x-4';
+    row.className = 'flex flex-wrap items-center gap-4';
 
     const image = document.createElement('img');
     image.src = line.product.images[0];
@@ -142,8 +142,8 @@ function validateField(field) {
 
 fields.forEach(function (field) {
     // Check on leaving a filled field. Submitting checks every field itself.
-    field.addEventListener('blur', function (event) {
-        if (getValue(field) && event.relatedTarget !== placeOrder) {
+    field.addEventListener('blur', function () {
+        if (getValue(field)) {
             validateField(field);
         }
     });
@@ -154,6 +154,9 @@ fields.forEach(function (field) {
         }
     });
 });
+
+// Keep focus in the field while the button is pressed, so a new error can't move the button mid-click.
+placeOrder.addEventListener('mousedown', event => event.preventDefault());
 
 checkoutForm.addEventListener('submit', function(event) {
     event.preventDefault();
