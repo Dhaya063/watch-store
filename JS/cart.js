@@ -3,14 +3,17 @@
 const CART_KEY = 'minuteMastersCart';
 const MAX_QUANTITY = 10;
 
-// Returns the saved cart as [{ id, quantity }], dropping anything that isn't a valid entry.
+// Returns the saved cart as [{ id, quantity }].
 function readCart() {
-    let saved;
     try {
-        saved = JSON.parse(localStorage.getItem(CART_KEY));
+        return getValidItems(JSON.parse(localStorage.getItem(CART_KEY)));
     } catch (error) {
         return []; // Corrupted data, or storage is blocked
     }
+}
+
+// Drops anything in a saved list that isn't a valid { id, quantity } entry.
+function getValidItems(saved) {
     if (!Array.isArray(saved)) {
         return [];
     }

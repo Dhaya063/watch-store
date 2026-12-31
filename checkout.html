@@ -52,12 +52,13 @@
     </header>
     
     <!-- Checkout Section -->
-    <section class="py-16 flex-grow">
+    <main class="flex-grow">
+    <section class="py-16">
         <div class="container mx-auto px-4">
             <!-- Shown when the cart is empty or the address has an unknown product ID -->
             <div id="checkoutEmpty" class="hidden text-center">
-                <h2 class="text-3xl font-bold mb-4">Nothing to check out</h2>
-                <p class="text-gray-700 mb-6">Add a watch to your cart, or select Buy Now on a watch.</p>
+                <h2 id="emptyHeading" tabindex="-1" class="text-3xl font-bold mb-4 focus:outline-none">Nothing to check out</h2>
+                <p id="emptyText" class="text-gray-700 mb-6">Add a watch to your cart, or select Buy Now on a watch.</p>
                 <a href="products.html" class="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-500 transition duration-300 ease-in-out">View all products</a>
             </div>
             <div id="demoNotice" class="hidden mb-8 p-4 bg-yellow-100 border border-yellow-500 text-black rounded-lg">
@@ -121,19 +122,32 @@
                             </div>
 
                             <div class="flex justify-between text-lg font-semibold border-t border-gray-300 pt-4"><span>Total</span><span data-order-total></span></div>
+                            <div id="orderMessage" role="alert"></div>
                             <button type="submit" id="placeOrder" class="bg-blue-600 text-white py-3 px-4 rounded-lg hover:bg-blue-500 transition duration-300 ease-in-out w-full">Place Demo Order</button>
                         </form>
-                        
-                        <!-- Success Message -->
-                        <div id="orderSuccessMessage" tabindex="-1" class="hidden p-4 bg-green-100 border border-green-400 text-green-700 rounded focus:outline-none">
-                            <p class="mb-4">Demo order complete. No payment was taken and nothing will be shipped.</p>
-                            <a href="products.html" class="font-semibold underline">Continue shopping</a>
-                        </div>
                     </div>
                 </div>
             </div>
+
+            <!-- Shown after a demo order, and again after Refresh or Back -->
+            <div id="orderComplete" class="hidden max-w-2xl mx-auto bg-white p-6 rounded-lg shadow-md">
+                <div class="p-4 mb-6 bg-green-100 border border-green-400 text-green-800 rounded-lg">
+                    <h2 id="completeHeading" tabindex="-1" class="text-2xl font-bold mb-2 focus:outline-none">Demo order complete</h2>
+                    <p>No payment was taken and nothing will be shipped.</p>
+                </div>
+                <h3 class="text-xl font-bold mb-4">Your order</h3>
+                <div id="completeItems" class="space-y-4"></div>
+                <div class="mt-6 flex justify-between text-lg font-semibold border-t border-gray-300 pt-4"><span>Total</span><span data-order-total></span></div>
+                <div class="mt-6">
+                    <h3 class="text-xl font-bold mb-2">Delivery details</h3>
+                    <div id="deliveryDetails" class="mb-2 whitespace-pre-line break-words"></div>
+                    <p id="deliveryNote" class="text-sm text-gray-700">Your name and address were not saved, so they are no longer shown.</p>
+                </div>
+                <a href="products.html" class="mt-6 inline-block bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-500 transition duration-300 ease-in-out">Continue shopping</a>
+            </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer class="bg-blue-600 text-white py-4">
