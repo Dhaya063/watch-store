@@ -1,0 +1,78 @@
+const { test, expect } = require('./fixtures');
+
+const PAGES = {
+  'index.html': 'Minute Masters | Watch Store',
+  'products.html': 'Products | Minute Masters',
+  'product-detail.html?id=movado': 'Movado | Minute Masters',
+  'about.html': 'About | Minute Masters',
+  'contact.html': 'Contact | Minute Masters',
+  'cart.html': 'Your Cart | Minute Masters',
+  'checkout.html?id=movado': 'Demo Checkout | Minute Masters',
+};
+
+for (const [address, title] of Object.entries(PAGES)) {
+  test(`${address} loads with its images, working links and no sideways scrolling`, async ({ page, request }) => {
+    await page.goto(address);
+    await expect(page).toHaveTitle(title);
+    await expect(page.locator('main')).toBeVisible();
+
+    await expect.poll(() => page.evaluate(() => [...document.images].filter(image => !image.complete || !image.naturalWidth).map(image => image.src))).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+
+    const links = await page.evaluate(() => [...new Set([...document.links].map(link => link.href.split('#')[0]))].filter(link => link.startsWith(location.origin)));
+    for (const link of links) {
+      expect((await request.get(link)).status(), link).toBe(200);
+    }
+  });
+}
+
+test('every watch page shows the right watch', async ({ page }) => {
+  await page.goto('products.html');
+  const watches = await page.evaluate(() => PRODUCTS.map(({ id, name, price }) => ({ id, name, price: formatPrice(price) })));
+  expect(watches).toHaveLength(9);
+  for (const watch of watches) {
+    await page.goto(`product-detail.html?id=${watch.id}`);
+    await expect(page.locator('#productName')).toHaveText(watch.name);
+    await expect(page.locator('#productPrice')).toHaveText(watch.price);
+    await expect(page.locator('#carousel img')).toHaveCount(4);
+  }
+});
+
+test('gallery moves between photos', async ({ page }) => {
+  await page.goto('product-detail.html?id=movado');
+  await expect(page.getByLabel('Previous image')).toBeDisabled();
+  await page.getByLabel('Next image').click();
+  await expect(page.locator('#imageStatus')).toHaveText('Image 2 of 4');
+  await page.getByLabel('Show image 4 of 4').click();
+  await expect(page.getByLabel('Next image')).toBeDisabled();
+});
+
+test('an unknown watch shows a message', async ({ page }) => {
+  await page.goto('product-detail.html?id=nope');
+  await expect(page.getByRole('heading', { name: 'Watch not found' })).toBeVisible();
+  await expect(page.locator('#productContent')).toBeHidden();
+});
+
+test('contact form says that nothing was sent', async ({ page }) => {
+  await page.goto('contact.html');
+  await page.getByLabel('Name').fill('Asha');
+  await page.getByLabel('Email').fill('asha@example.com');
+  await page.getByLabel('Message').fill('Hello');
+  await page.getByRole('button', { name: 'Send Message' }).click();
+  await expect(page.locator('#contactMessage')).toContainText('Your message was not sent');
+  expect(page.url()).not.toContain('Asha');
+});
+
+test('phone menu opens and closes', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'The menu button is only on small screens');
+  await page.goto('index.html');
+  const menu = page.locator('#mobileMenu');
+  await expect(menu).toBeHidden();
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await expect(menu).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await menu.getByRole('link', { name: 'Products' }).click();
+  await expect(page).toHaveURL(/products\.html$/);
+});
