@@ -20,7 +20,7 @@ async function expectNoJump(page, address) {
 test.beforeEach(async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'Only Chromium measures layout shift');
   // Scripts arrive late, so the page is first drawn without the content they add.
-  await page.route('**/JS/*.js', async route => {
+  await page.route('**/JS/*.js*', async route => {
     await new Promise(resolve => setTimeout(resolve, 300));
     await route.continue();
   });

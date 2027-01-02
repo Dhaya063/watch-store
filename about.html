@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- Security policy: only the site's own files may load, and no form can send anything. GitHub Pages can't send these rules as headers. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'">
+    <meta name="referrer" content="same-origin">
     <title>About Us | Minute Masters Demo Store</title>
     <meta name="description" content="Learn about Minute Masters, a demonstration watch store with watches from nine brands, including Movado, G-Shock, Coach and Tommy Hilfiger. No real orders are taken.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,7 +25,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192.png">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
     <!-- Tailwind, icons and custom CSS. Edit Tailwind/main.css, then run: npm run build -->
-    <link rel="stylesheet" href="public/tailwind.css">
+    <link rel="stylesheet" href="public/tailwind.css?v=485345d3">
 </head>
 <body class="bg-gray-100 font-sans">
     <a href="#main" class="sr-only focus:not-sr-only"><span class="block bg-gray-800 text-white text-center font-semibold p-4">Skip to main content</span></a>
@@ -32,14 +34,10 @@
     <header class="relative bg-blue-600 text-white p-4 shadow-md">
         <div class="container mx-auto flex flex-wrap gap-y-4 justify-between items-center">
             <p class="text-2xl font-bold md:flex-grow">Minute Masters</p>
-         <!-- Logo -->
-        <!-- <div class="flex items-center">
-            <img class="h-20 w-auto" src="assets/logo/Minute-Masters-Logo.png" alt="Minute Masters Logo">
-        </div> -->
          <!-- Cart Icon with Notification -->
          <a href="cart.html" id="cartLink" aria-label="Cart" class="relative ml-auto mr-6 md:order-last md:mr-2 hover:text-yellow-300">
             <i class="fas fa-shopping-cart text-2xl"></i>
-            <span id="cartCount" class="absolute -top-2 left-4 bg-red-600 text-white text-xs font-bold rounded-full h-5 px-1 flex items-center justify-center" style="min-width: 1.25rem;">0</span>
+            <span id="cartCount" class="absolute -top-2 left-4 bg-red-600 text-white text-xs font-bold rounded-full h-5 px-1 flex items-center justify-center">0</span>
         </a>
          <!-- Burger Menu Icon -->
          <div class="block md:hidden">
@@ -77,10 +75,10 @@
     <section id="privacy" class="bg-white shadow-lg py-12">
         <div class="max-w-3xl mx-auto px-4 text-gray-700 space-y-4">
             <h2 class="text-3xl font-bold text-black text-center">Privacy</h2>
-            <p>Minute Masters is a demonstration store. It has no accounts, takes no payments and uses no cookies, adverts or visitor tracking.</p>
+            <p>Minute Masters is a demonstration store. It has no accounts, takes no payments, uses no cookies, adverts or visitor tracking, and never receives your details.</p>
             <p><strong>Your cart</strong> is saved only in your own browser, as product IDs and quantities. It stays there until you empty it, place a demo order from it or clear your browser data. After a demo order, the browser tab remembers which watches were in it until you close the tab.</p>
             <p><strong>What you type</strong> in the contact form and the demo checkout is not saved or sent anywhere. Words you search for and filters you choose appear in the page address, so they are included if you share the link.</p>
-            <p><strong>Hosting:</strong> this site runs on GitHub Pages. GitHub logs the IP address of each visitor for security. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" class="text-blue-600 underline">GitHub’s privacy statement</a>.</p>
+            <p><strong>Hosting</strong> is separate. This site runs on GitHub Pages, and GitHub logs the IP address of each visitor for security. Minute Masters does not control or receive those logs. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" class="text-blue-600 underline">GitHub’s privacy statement</a>.</p>
         </div>
     </section>
     </main>
@@ -93,8 +91,8 @@
     </footer>
 
     <!-- JavaScript File Link -->
-    <script src="JS/products.js"></script>
-    <script src="JS/cart.js"></script>
-    <script src="JS/script.js"></script>
+    <script src="JS/products.js?v=f27f6699"></script>
+    <script src="JS/cart.js?v=f3b18af3"></script>
+    <script src="JS/script.js?v=04436bf1"></script>
 </body>
 </html>

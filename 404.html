@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
+    <!-- Security policy: only the site's own files may load, and no form can send anything. GitHub Pages can't send these rules as headers. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'">
+    <meta name="referrer" content="same-origin">
     <title>Page Not Found | Minute Masters</title>
     <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +15,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/watch-store/assets/icons/favicon-192.png">
     <link rel="apple-touch-icon" href="/watch-store/assets/icons/apple-touch-icon.png">
     <!-- Tailwind, icons and custom CSS. Edit Tailwind/main.css, then run: npm run build -->
-    <link rel="stylesheet" href="/watch-store/public/tailwind.css">
+    <link rel="stylesheet" href="/watch-store/public/tailwind.css?v=485345d3">
 </head>
 <body class="bg-gray-100 font-sans flex flex-col min-h-screen">
     <a href="#main" class="sr-only focus:not-sr-only"><span class="block bg-gray-800 text-white text-center font-semibold p-4">Skip to main content</span></a>
@@ -23,7 +26,7 @@
          <!-- Cart Icon with Notification -->
          <a href="/watch-store/cart.html" id="cartLink" aria-label="Cart" class="relative ml-auto mr-6 md:order-last md:mr-2 hover:text-yellow-300">
             <i class="fas fa-shopping-cart text-2xl"></i>
-            <span id="cartCount" class="absolute -top-2 left-4 bg-red-600 text-white text-xs font-bold rounded-full h-5 px-1 flex items-center justify-center" style="min-width: 1.25rem;">0</span>
+            <span id="cartCount" class="absolute -top-2 left-4 bg-red-600 text-white text-xs font-bold rounded-full h-5 px-1 flex items-center justify-center">0</span>
         </a>
             <!-- Burger Menu Icon -->
             <div class="block md:hidden">
@@ -69,8 +72,8 @@
     </footer>
 
     <!-- JavaScript File Link -->
-    <script src="/watch-store/JS/products.js"></script>
-    <script src="/watch-store/JS/cart.js"></script>
-    <script src="/watch-store/JS/script.js"></script>
+    <script src="/watch-store/JS/products.js?v=f27f6699"></script>
+    <script src="/watch-store/JS/cart.js?v=f3b18af3"></script>
+    <script src="/watch-store/JS/script.js?v=04436bf1"></script>
 </body>
 </html>

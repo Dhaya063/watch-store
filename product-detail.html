@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- Security policy: only the site's own files may load, and no form can send anything. GitHub Pages can't send these rules as headers. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'">
+    <meta name="referrer" content="same-origin">
     <title>Minute Masters</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The script below adds each watch's own title, description and canonical address.
+    <!-- JS/product-detail.js adds each watch's own title, description and canonical address.
          Sharing apps don't run scripts, so every watch link shows this general preview. It has no og:url, which would point them all at one page. -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Minute Masters">
@@ -21,7 +23,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192.png">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
     <!-- Tailwind, icons and custom CSS. Edit Tailwind/main.css, then run: npm run build -->
-    <link rel="stylesheet" href="public/tailwind.css">
+    <link rel="stylesheet" href="public/tailwind.css?v=485345d3">
 </head>
 <body data-loading class="bg-white font-sans min-h-screen h-auto flex flex-col">
     <a href="#main" class="sr-only focus:not-sr-only"><span class="block bg-gray-800 text-white text-center font-semibold p-4">Skip to main content</span></a>
@@ -29,14 +31,10 @@
     <header class="relative bg-blue-600 text-white p-4 shadow-md">
         <div class="container mx-auto flex flex-wrap gap-y-4 justify-between items-center">
             <p class="text-2xl font-bold md:flex-grow">Minute Masters</p>
-         <!-- Logo -->
-        <!-- <div class="flex items-center">
-            <img class="h-20 w-auto" src="assets/logo/Minute-Masters-Logo.png" alt="Minute Masters Logo">
-        </div> -->
          <!-- Cart Icon with Notification -->
          <a href="cart.html" id="cartLink" aria-label="Cart" class="relative ml-auto mr-6 md:order-last md:mr-2 hover:text-yellow-300">
             <i class="fas fa-shopping-cart text-2xl"></i>
-            <span id="cartCount" class="absolute -top-2 left-4 bg-red-600 text-white text-xs font-bold rounded-full h-5 px-1 flex items-center justify-center" style="min-width: 1.25rem;">0</span>
+            <span id="cartCount" class="absolute -top-2 left-4 bg-red-600 text-white text-xs font-bold rounded-full h-5 px-1 flex items-center justify-center">0</span>
         </a>
          <!-- Burger Menu Icon -->
          <div class="block md:hidden">
@@ -124,114 +122,9 @@
     </footer>
 
     <!-- JavaScript File Link -->
-    <script src="JS/products.js"></script>
-    <script src="JS/cart.js"></script>
-    <script src="JS/script.js"></script>
-    
-    <!-- JavaScript to Populate Product Details and Carousel -->
-    <script>
-        function addToHead(tagName, attributes) {
-            document.head.append(Object.assign(document.createElement(tagName), attributes));
-        }
-
-        document.addEventListener('DOMContentLoaded', function() {
-            const carousel = document.getElementById('carousel');
-            const prevButton = document.getElementById('prevButton');
-            const nextButton = document.getElementById('nextButton');
-            const thumbnails = document.getElementById('thumbnails');
-            let currentIndex = 0;
-
-            // Go back to the filtered list if the shopper came from it.
-            const listUrl = new URL('products.html', window.location.href).href;
-            if (document.referrer.split('?')[0] === listUrl) {
-                document.getElementById('backLink').href = document.referrer;
-            }
-
-            const product = getProductFromUrl();
-
-            if (!product) {
-                addToHead('meta', { name: 'robots', content: 'noindex' }); // Keep unknown addresses out of search results
-                document.getElementById('productNotFound').classList.remove('hidden');
-                return;
-            }
-
-            const productContent = document.getElementById('productContent');
-            productContent.classList.remove('hidden');
-            productContent.classList.add('flex');
-
-            document.title = `${product.seoTitle} | Minute Masters Demo`;
-            addToHead('meta', { name: 'description', content: `${product.seoDescription} Shown in a demonstration store, not for sale.` });
-            addToHead('link', { rel: 'canonical', href: `https://dhaya063.github.io/watch-store/product-detail.html?id=${product.id}` });
-            document.getElementById('productName').textContent = product.name;
-            document.getElementById('productDetail').textContent = product.detail;
-            document.getElementById('productPrice').textContent = formatPrice(product.price);
-            document.getElementById('productDescription').textContent = product.description;
-            document.getElementById('addToCart').dataset.addToCart = product.id;
-            document.getElementById('buyNow').href = `checkout.html?id=${product.id}`;
-
-            document.getElementById('relatedGrid').append(...getRelatedProducts(product, 3).map(related => createProductCard(related, 'lazy')));
-            document.getElementById('relatedProducts').classList.remove('hidden');
-
-            // Populate carousel and thumbnails with images
-            product.images.forEach(function(photo, index) {
-                const slide = createPhoto(photo, 384, index === 0 ? 'first' : 'lazy');
-                slide.alt = `${product.name}, image ${index + 1} of ${product.images.length}`;
-                slide.className = 'w-full flex-shrink-0 h-96 object-contain rounded-md';
-                carousel.appendChild(slide);
-
-                const thumbnail = document.createElement('button');
-                thumbnail.type = 'button';
-                thumbnail.setAttribute('aria-label', `Show image ${index + 1} of ${product.images.length}`);
-                thumbnail.className = 'w-16 h-16 p-1 bg-white border-2 rounded-md';
-                const picture = createPhoto(photo, 52);
-                picture.alt = '';
-                picture.className = 'w-full h-full object-contain';
-                thumbnail.appendChild(picture);
-                thumbnail.addEventListener('click', () => showImage(index));
-                thumbnails.appendChild(thumbnail);
-            });
-
-            // Once the page has loaded, fetch the other photos so the arrows never show an empty space.
-            window.addEventListener('load', function() {
-                [...carousel.children].forEach(slide => slide.loading = 'eager');
-            });
-
-            function updateCarousel() {
-                carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
-                prevButton.disabled = currentIndex === 0;
-                nextButton.disabled = currentIndex === product.images.length - 1;
-                [...carousel.children].forEach((slide, index) => slide.setAttribute('aria-hidden', index !== currentIndex));
-                [...thumbnails.children].forEach(function(thumbnail, index) {
-                    const isCurrent = index === currentIndex;
-                    thumbnail.setAttribute('aria-current', isCurrent);
-                    thumbnail.classList.toggle('border-blue-600', isCurrent);
-                    thumbnail.classList.toggle('border-gray-300', !isCurrent);
-                });
-            }
-
-            function showImage(index) {
-                currentIndex = index;
-                updateCarousel();
-                document.getElementById('imageStatus').textContent = `Image ${index + 1} of ${product.images.length}`;
-            }
-
-            // A disabled button can't keep keyboard focus, so pass it to the other arrow.
-            prevButton.addEventListener('click', function() {
-                showImage(currentIndex - 1);
-                if (prevButton.disabled) {
-                    nextButton.focus();
-                }
-            });
-
-            nextButton.addEventListener('click', function() {
-                showImage(currentIndex + 1);
-                if (nextButton.disabled) {
-                    prevButton.focus();
-                }
-            });
-
-            updateCarousel();
-        });
-    </script>
+    <script src="JS/products.js?v=f27f6699"></script>
+    <script src="JS/cart.js?v=f3b18af3"></script>
+    <script src="JS/script.js?v=04436bf1"></script>
+    <script src="JS/product-detail.js?v=3392a0f9"></script>
 </body>
 </html>

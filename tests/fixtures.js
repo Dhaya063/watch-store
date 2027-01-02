@@ -5,8 +5,9 @@ exports.expect = base.expect;
 
 exports.test = base.test.extend({
   wrongAddresses: [[], { option: true }], // Addresses that a test expects to be missing
+  breaksPolicy: [false, { option: true }], // True if a test tries things that the security policy must block
 
-  page: async ({ page, baseURL, wrongAddresses }, use) => {
+  page: async ({ page, baseURL, wrongAddresses, breaksPolicy }, use) => {
     const isExpected = url => wrongAddresses.includes(url.replace(baseURL, ''));
     // Every outside server is blocked, so the tests also prove that the site needs none.
     await page.route(url => !url.href.startsWith(baseURL), route => route.abort());
@@ -31,7 +32,7 @@ exports.test = base.test.extend({
     });
 
     await use(page);
-    base.expect(problems).toEqual([]);
+    base.expect(problems.filter(problem => !breaksPolicy || problem.startsWith('Script error'))).toEqual([]);
   },
 });
 

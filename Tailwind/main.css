@@ -101,17 +101,6 @@ section{
     .product-card img:hover { transform: none; }
 }
 
-/* #contact-section{
-    background-color: beige;
-} */
-
-/* #address-section{
-    background-color: honeydew;
-    justify-content: left;
-    display: flex;
-} */
-
-/* #product-card img:hover{
-    transform: scale(1.09);
-    transition: all ease 0.3s;
-} */
+#contact-section { background-color: beige; }
+#address-section { background-color: honeydew; }
+#cartCount { min-width: 1.25rem; }

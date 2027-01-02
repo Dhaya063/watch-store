@@ -4,7 +4,7 @@
   "private": true,
   "description": "Minute Masters, a demonstration watch store",
   "scripts": {
-    "build": "tailwindcss build -i Tailwind/main.css -o public/tailwind.css --minify",
+    "build": "tailwindcss build -i Tailwind/main.css -o public/tailwind.css --minify && node scripts/version-links.js",
     "build:images": "node scripts/build-images.js",
     "test": "playwright test"
   },

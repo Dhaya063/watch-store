@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- Security policy: only the site's own files may load, and no form can send anything. GitHub Pages can't send these rules as headers. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'">
+    <meta name="referrer" content="same-origin">
     <title>Contact | Minute Masters Demo Store</title>
     <meta name="description" content="Try the Minute Masters contact page. This is a demonstration watch store, so the contact details are examples and messages sent from the form are not delivered.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,7 +25,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192.png">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
     <!-- Tailwind, icons and custom CSS. Edit Tailwind/main.css, then run: npm run build -->
-    <link rel="stylesheet" href="public/tailwind.css">
+    <link rel="stylesheet" href="public/tailwind.css?v=485345d3">
 </head>
 <body class="bg-gray-100 font-sans flex flex-col min-h-screen">
     <a href="#main" class="sr-only focus:not-sr-only"><span class="block bg-gray-800 text-white text-center font-semibold p-4">Skip to main content</span></a>
@@ -34,7 +36,7 @@
          <!-- Cart Icon with Notification -->
          <a href="cart.html" id="cartLink" aria-label="Cart" class="relative ml-auto mr-6 md:order-last md:mr-2 hover:text-yellow-300">
             <i class="fas fa-shopping-cart text-2xl"></i>
-            <span id="cartCount" class="absolute -top-2 left-4 bg-red-600 text-white text-xs font-bold rounded-full h-5 px-1 flex items-center justify-center" style="min-width: 1.25rem;">0</span>
+            <span id="cartCount" class="absolute -top-2 left-4 bg-red-600 text-white text-xs font-bold rounded-full h-5 px-1 flex items-center justify-center">0</span>
         </a>
             <!-- Burger Menu Icon -->
             <div class="block md:hidden">
@@ -68,7 +70,7 @@
             </div>
         </section>
 
-        <section id="contact-section" style="background-color: beige;" class="container mx-auto px-4 text-center py-12">
+        <section id="contact-section" class="container mx-auto px-4 text-center py-12">
             <p class="text-2xl mb-8 font-semibold">Drop us a message</p>
             <noscript><p class="max-w-2xl mx-auto mb-8 p-4 bg-yellow-100 border border-yellow-500 text-black text-center rounded-lg">This demo form needs JavaScript, so it is switched off. Please enable JavaScript in your browser settings to try it. Messages are never sent.</p></noscript>
             <!-- Demo form. The fields have no name attributes, so a browser can never put them in the page address or send them.
@@ -94,7 +96,7 @@
         </section>
 
         <!-- Address Section -->
-        <section id="address-section" style="background-color: honeydew;" class="py-16 mt-16">
+        <section id="address-section" class="py-16 mt-16">
             <div class="container mx-auto px-4 text-center">
                 <h2 class="text-4xl font-bold mb-6">Our Contact Information</h2>
                 <p class="text-gray-700 mb-6">These are example details for a demonstration store.</p>
@@ -116,16 +118,16 @@
                     </div>
                     <!-- Social Media (Aligned Horizontally) -->
                     <div class="flex flex-wrap justify-center gap-6 mt-6">
-                        <a href="https://facebook.com" target="_blank" aria-label="Facebook (opens in a new tab)" class="px-2 -mx-2 text-blue-600 hover:text-blue-500 text-3xl hover:to-blue-600 transition duration-300 ease-in-out flex-1 transform hover:scale-110">
+                        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook (opens in a new tab)" class="px-2 -mx-2 text-blue-600 hover:text-blue-500 text-3xl hover:to-blue-600 transition duration-300 ease-in-out flex-1 transform hover:scale-110">
                             <i class="fab fa-facebook-f"></i>
                         </a>
-                        <a href="https://twitter.com" target="_blank" aria-label="Twitter (opens in a new tab)" class="text-blue-600 hover:text-blue-500 text-3xl hover:to-blue-600 transition duration-300 ease-in-out flex-1 transform hover:scale-110">
+                        <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter (opens in a new tab)" class="text-blue-600 hover:text-blue-500 text-3xl hover:to-blue-600 transition duration-300 ease-in-out flex-1 transform hover:scale-110">
                             <i class="fab fa-twitter"></i>
                         </a>
-                        <a href="https://instagram.com" target="_blank" aria-label="Instagram (opens in a new tab)" class="text-blue-600 hover:text-blue-500 text-3xl hover:to-blue-600 transition duration-300 ease-in-out flex-1 transform hover:scale-110">
+                        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)" class="text-blue-600 hover:text-blue-500 text-3xl hover:to-blue-600 transition duration-300 ease-in-out flex-1 transform hover:scale-110">
                             <i class="fab fa-instagram"></i>
                         </a>
-                        <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn (opens in a new tab)" class="text-blue-600 hover:text-blue-500 text-3xl hover:to-blue-600 transition duration-300 ease-in-out flex-1 transform hover:scale-110">
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" class="text-blue-600 hover:text-blue-500 text-3xl hover:to-blue-600 transition duration-300 ease-in-out flex-1 transform hover:scale-110">
                             <i class="fab fa-linkedin-in"></i>
                         </a>
                     </div>
@@ -143,8 +145,8 @@
     </footer>
 
     <!-- JavaScript File Link -->
-    <script src="JS/products.js"></script>
-    <script src="JS/cart.js"></script>
-    <script src="JS/script.js"></script>
+    <script src="JS/products.js?v=f27f6699"></script>
+    <script src="JS/cart.js?v=f3b18af3"></script>
+    <script src="JS/script.js?v=04436bf1"></script>
 </body>
 </html>
