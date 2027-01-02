@@ -4,7 +4,7 @@ const searchInput = document.getElementById('search');
 const priceMenu = document.getElementById('price');
 const sortMenu = document.getElementById('sort');
 const categoryButtons = [...document.querySelectorAll('[data-category]')];
-const productCards = [...document.querySelectorAll('#productGrid .product-card')]; // Made in script.js, in catalogue order
+const productCards = PRODUCTS.map(product => createProductCard(product, 'lazy')); // Made once and reused, so photos don't flicker
 let selectedCategory = '';
 
 function selectCategory(category) {
@@ -84,6 +84,6 @@ document.getElementById('clearFilters').addEventListener('click', function () {
     searchInput.focus();
 });
 
-document.getElementById('listingControls').classList.remove('hidden');
+document.getElementById('listingControls').classList.remove('invisible');
 readChoicesFromUrl();
 showProducts();

@@ -67,6 +67,32 @@ section{
    margin: 30px 10px;
 }
 
+/* Space kept for content that scripts add, so the page doesn't jump when it arrives */
+.fa-shopping-cart { width: 1.125em; }
+
+[data-products] {
+    align-content: start;
+    min-height: 91rem; /* Three product cards of 29rem with 2rem gaps */
+}
+
+@screen md {
+    [data-products] { min-height: 60rem; } /* Two rows */
+}
+
+@screen lg {
+    [data-products] { min-height: 29rem; } /* One row */
+}
+
+@media (scripting: enabled) {
+    [data-loading] main { flex-shrink: 0; min-height: 100vh; }
+    [data-loading] footer { visibility: hidden; }
+}
+
+@media (scripting: none) {
+    [data-products] { min-height: 0; }
+    #listingControls { display: none; }
+}
+
 /* For visitors who ask their device for less animation */
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
