@@ -2,6 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
+/* This file is the source of public/tailwind.css, which the pages load. After editing it, or using
+   a new class in a page or script, run: npm run build */
+
+/* Icons. The two small fonts hold only the icons listed here. See assets/icons/LICENSE.txt */
+@font-face {
+    font-family: "Minute Masters Icons";
+    font-weight: 900;
+    font-display: block;
+    src: url("../assets/icons/icons-solid.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Minute Masters Icons";
+    font-weight: 400;
+    font-display: block;
+    src: url("../assets/icons/icons-brands.woff2") format("woff2");
+}
+
+.fas, .fa-solid, .fab {
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+    display: inline-block;
+    font-family: "Minute Masters Icons";
+    font-style: normal;
+    font-variant: normal;
+    font-weight: 900;
+    line-height: 1;
+    text-rendering: auto;
+}
+
+.fab { font-weight: 400; }
+
+.fa-arrow-left-long::before { content: "\f177"; }
+.fa-bars::before { content: "\f0c9"; }
+.fa-chevron-left::before { content: "\f053"; }
+.fa-chevron-right::before { content: "\f054"; }
+.fa-envelope::before { content: "\f0e0"; }
+.fa-facebook-f::before { content: "\f39e"; }
+.fa-instagram::before { content: "\f16d"; }
+.fa-linkedin-in::before { content: "\f0e1"; }
+.fa-map-marker-alt::before { content: "\f3c5"; }
+.fa-phone-alt::before { content: "\f879"; }
+.fa-shopping-cart::before { content: "\f07a"; }
+.fa-times::before { content: "\f00d"; }
+.fa-twitter::before { content: "\f099"; }
+
 
 body{
     display: flex;
