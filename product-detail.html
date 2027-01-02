@@ -16,6 +16,10 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Minute Masters logo on a blue background, with the words Demonstration watch store">
     <meta name="twitter:card" content="summary_large_image">
+    <!-- Tab and home-screen icons, made from the logo with: npm run build:images -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192.png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
     <!-- Tailwind, icons and custom CSS. Edit Tailwind/main.css, then run: npm run build -->
     <link rel="stylesheet" href="public/tailwind.css">
 </head>
@@ -67,6 +71,10 @@
                     <i class="fa-solid fa-arrow-left-long mr-2 ml-2"></i>Back
                 </a>
             </div>
+            <noscript>
+                <h1 class="text-3xl font-bold mb-4 text-center">Watch details</h1>
+                <p class="max-w-2xl mx-auto p-4 bg-yellow-100 border border-yellow-500 text-black text-center rounded-lg">Please enable JavaScript in your browser settings to see this watch, then reload this page.</p>
+            </noscript>
             <!-- Shown when the address has no valid product ID -->
             <div id="productNotFound" class="hidden text-center">
                 <h1 class="text-3xl font-bold mb-4">Watch not found</h1>
@@ -111,7 +119,7 @@
     <!-- Footer -->
     <footer class="bg-blue-600 text-white py-4">
         <div class="container mx-auto text-center">
-            <p>&copy; Minute Masters. All rights reserved.</p>
+            <p>&copy; Minute Masters. All rights reserved. <a href="about.html#privacy" class="inline-block px-2 py-1 -my-1 underline hover:text-yellow-300">Privacy</a></p>
         </div>
     </footer>
 

@@ -4,19 +4,22 @@ const base = require('@playwright/test');
 exports.expect = base.expect;
 
 exports.test = base.test.extend({
-  page: async ({ page, baseURL }, use) => {
+  wrongAddresses: [[], { option: true }], // Addresses that a test expects to be missing
+
+  page: async ({ page, baseURL, wrongAddresses }, use) => {
+    const isExpected = url => wrongAddresses.includes(url.replace(baseURL, ''));
     // Every outside server is blocked, so the tests also prove that the site needs none.
     await page.route(url => !url.href.startsWith(baseURL), route => route.abort());
 
     const problems = [];
     page.on('pageerror', error => problems.push(`Script error: ${error.message}`));
     page.on('console', message => {
-      if (message.type() === 'error') {
+      if (message.type() === 'error' && !isExpected(message.location().url)) {
         problems.push(`Console error: ${message.text()}`);
       }
     });
     page.on('response', response => {
-      if (response.status() >= 400) {
+      if (response.status() >= 400 && !isExpected(response.url())) {
         problems.push(`${response.status()}: ${response.url()}`);
       }
     });

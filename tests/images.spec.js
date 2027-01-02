@@ -15,7 +15,7 @@ test('every photo has all its copies, and its original is kept', async ({ page }
 test('products page downloads less than 400 KB of images, even when scrolled to the end', async ({ page }) => {
   const sizes = {};
   page.on('response', async response => {
-    if (response.request().resourceType() === 'image') {
+    if (response.request().resourceType() === 'image' && !response.url().includes('/assets/icons/')) { // Some browsers report the tab icon too
       sizes[response.url()] = (await response.body()).length;
     }
   });

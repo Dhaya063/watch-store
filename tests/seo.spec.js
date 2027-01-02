@@ -54,7 +54,7 @@ test('filters and extra address parts keep the same canonical address', async ({
 });
 
 test('cart, checkout and unknown watches stay out of search results', async ({ page }) => {
-  for (const address of ['cart.html', 'checkout.html', 'checkout.html?id=movado', 'product-detail.html', 'product-detail.html?id=nope', 'product-detail.html?id=MOVADO']) {
+  for (const address of ['404.html', 'cart.html', 'checkout.html', 'checkout.html?id=movado', 'product-detail.html', 'product-detail.html?id=nope', 'product-detail.html?id=MOVADO']) {
     await page.goto(address);
     const { robots, canonical } = await readTags(page);
     expect(robots, address).toEqual(['noindex']);
@@ -131,6 +131,7 @@ test('each page has one visible main heading and skips no heading level', async 
     levels.forEach((level, index) => expect(level - (levels[index - 1] || 0), `${heading}: ${levels}`).toBeLessThanOrEqual(1));
   };
   for (const [address, heading] of [
+    ['404.html', 'Page not found'],
     ['index.html', 'Welcome to Our Store'],
     ['products.html', 'All Products'],
     ['about.html', 'About Us'],

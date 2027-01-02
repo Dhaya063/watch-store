@@ -55,6 +55,7 @@ if (menuToggle && mobileMenu) {
 const contactForm = document.getElementById('contactForm');
 
 if (contactForm) {
+    contactForm.querySelector('[type="submit"]').disabled = false; // Off until now, so the form can't be submitted without this script
     contactForm.addEventListener('submit', function (event) {
         event.preventDefault(); // Prevent actual form submission
         document.getElementById('contactMessage').textContent = 'Thanks for trying our demo form. Your message was not sent, because this store is a demonstration.';

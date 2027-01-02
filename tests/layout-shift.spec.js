@@ -4,7 +4,7 @@ const { test, expect, fillCart } = require('./fixtures');
 const LIMIT = 0.02;
 const WATCHES = ['movado', 'g-shock', 'coach', 'cerruti', 'balmain', 'milus', 'michael-kors', 'u-boat', 'tommy-hilfiger', 'nope'];
 const ADDRESSES = [
-  'index.html', 'about.html', 'contact.html', 'cart.html', 'checkout.html', 'checkout.html?id=movado',
+  '404.html', 'index.html', 'about.html', 'contact.html', 'cart.html', 'checkout.html', 'checkout.html?id=movado',
   'products.html', 'products.html?category=unisex', 'products.html?price=over-50000&sort=price-high',
   'products.html?search=casio', 'products.html?search=ceruti', 'products.html?search=rolex',
   ...WATCHES.map(id => `product-detail.html?id=${id}`),

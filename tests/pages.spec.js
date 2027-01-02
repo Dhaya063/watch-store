@@ -1,6 +1,7 @@
 const { test, expect } = require('./fixtures');
 
 const PAGES = {
+  '404.html': 'Page Not Found | Minute Masters',
   'index.html': 'Minute Masters | Demonstration Watch Store',
   'products.html': 'All Watches | Minute Masters Demo Store',
   'product-detail.html?id=movado': 'Movado Bold Fusion Men’s Watch | Minute Masters Demo',
@@ -16,11 +17,14 @@ const findMissingIcons = () => document.fonts.ready.then(() => [...document.quer
   return !/^"[\uf000-\uf8ff]"$/.test(content) || !document.fonts.check(`${fontWeight} 16px ${fontFamily}`, content[1]);
 }).map(icon => icon.className));
 
+const PRIVACY_LINK = 'footer a[href$="about.html#privacy"]';
+
 for (const [address, title] of Object.entries(PAGES)) {
   test(`${address} loads with its images, working links and no sideways scrolling`, async ({ page, request }) => {
     await page.goto(address);
     await expect(page).toHaveTitle(title);
     await expect(page.locator('main')).toBeVisible();
+    await expect(page.locator(PRIVACY_LINK)).toBeVisible();
 
     await page.evaluate(() => [...document.images].forEach(image => image.loading = 'eager')); // Don't wait for scrolling
     await expect.poll(() => page.evaluate(() => [...document.images].filter(image => !image.complete || !image.naturalWidth).map(image => image.src))).toEqual([]);
@@ -70,12 +74,15 @@ test('an unknown watch shows a message', async ({ page }) => {
 
 test('contact form says that nothing was sent', async ({ page }) => {
   await page.goto('contact.html');
+  const address = page.url();
   await page.getByLabel('Name').fill('Asha');
   await page.getByLabel('Email').fill('asha@example.com');
   await page.getByLabel('Message').fill('Hello');
   await page.getByRole('button', { name: 'Send Message' }).click();
   await expect(page.locator('#contactMessage')).toContainText('Your message was not sent');
-  expect(page.url()).not.toContain('Asha');
+  await expect(page.getByLabel('Message')).toHaveValue('');
+  expect(page.url()).toBe(address);
+  expect(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie])).toEqual([0, 0, '']);
 });
 
 test('phone menu opens and closes', async ({ page, isMobile }) => {

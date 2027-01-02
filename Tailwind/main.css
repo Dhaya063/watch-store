@@ -90,7 +90,9 @@ section{
 
 @media (scripting: none) {
     [data-products] { min-height: 0; }
-    #listingControls { display: none; }
+    #listingControls, #menuToggle { display: none; }
+    header nav:not(#mobileMenu) { display: flex; } /* The phone menu needs a script, so show the links */
+    #contactForm button { opacity: 0.5; }
 }
 
 /* For visitors who ask their device for less animation */

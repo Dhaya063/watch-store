@@ -16,10 +16,12 @@ const TYPES = {
 
 http.createServer(function (request, response) {
   const { pathname } = new URL(request.url, 'http://localhost');
-  const file = path.join(ROOT, path.normalize(pathname === '/' ? '/index.html' : pathname));
+  const address = pathname.replace(/^\/watch-store\//, '/'); // The live site's folder, used by 404.html
+  const file = path.join(ROOT, path.normalize(address === '/' ? '/index.html' : address));
   fs.readFile(file, function (error, content) {
     if (error) {
-      response.writeHead(404).end('Not found');
+      // Like GitHub Pages, show 404.html for every wrong address
+      response.writeHead(404, { 'Content-Type': TYPES['.html'] }).end(fs.readFileSync(path.join(ROOT, '404.html')));
       return;
     }
     response.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' }).end(content);
