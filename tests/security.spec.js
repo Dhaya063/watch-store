@@ -19,12 +19,13 @@ test('every page has the same security rules and nothing written inside it that 
         referrer: head.querySelector('meta[name="referrer"]')?.content,
         inline: [...all].filter(tag => tag.matches('style, script:not([src]), [style]') || tag.getAttributeNames().some(attribute => attribute.startsWith('on'))).map(tag => tag.outerHTML),
         unversioned: [...all].filter(tag => tag.matches('script, link[rel="stylesheet"]')).map(tag => tag.getAttribute('src') || tag.getAttribute('href')).filter(link => !/\?v=[0-9a-f]{8}$/.test(link)),
+        waiting: [...all].filter(tag => tag.matches('script:not([defer])')).length, // The policy makes Chrome find plain scripts late, so pages load slower
         openers: [...all].filter(tag => tag.matches('a[target="_blank"]:not([rel~="noopener"])')).length,
       };
     }, read(name));
     expect(found, name).toEqual({
       policies: ["default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'"],
-      position: 1, referrer: 'same-origin', inline: [], unversioned: [], openers: 0,
+      position: 1, referrer: 'same-origin', inline: [], unversioned: [], waiting: 0, openers: 0,
     });
   }
 });
