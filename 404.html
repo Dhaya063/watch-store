@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <!-- Security policy: only the site's own files may load, and no form can send anything. GitHub Pages can't send these rules as headers. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'">
+    <meta name="referrer" content="same-origin">
+    <title>Page Not Found | Minute Masters</title>
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- GitHub Pages shows this page for every wrong address, including ones inside folders that don't exist.
+         So all links here start with /watch-store/. Change them if the site moves. -->
+    <!-- Tab and home-screen icons, made from the logo with: npm run build:images -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/watch-store/assets/icons/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/watch-store/assets/icons/favicon-192.png">
+    <link rel="apple-touch-icon" href="/watch-store/assets/icons/apple-touch-icon.png">
+    <!-- Tailwind, icons and custom CSS. Edit Tailwind/main.css, then run: npm run build -->
+    <link rel="stylesheet" href="/watch-store/public/tailwind.css?v=485345d3">
+</head>
+<body class="bg-gray-100 font-sans flex flex-col min-h-screen">
+    <a href="#main" class="sr-only focus:not-sr-only"><span class="block bg-gray-800 text-white text-center font-semibold p-4">Skip to main content</span></a>
+    <!-- Header -->
+    <header class="relative bg-blue-600 text-white p-4 shadow-md">
+        <div class="container mx-auto flex flex-wrap gap-y-4 justify-between items-center">
+            <p class="text-2xl font-bold md:flex-grow">Minute Masters</p>
+         <!-- Cart Icon with Notification -->
+         <a href="/watch-store/cart.html" id="cartLink" aria-label="Cart" class="relative ml-auto mr-6 md:order-last md:mr-2 hover:text-yellow-300">
+            <i class="fas fa-shopping-cart text-2xl"></i>
+            <span id="cartCount" class="absolute -top-2 left-4 bg-red-600 text-white text-xs font-bold rounded-full h-5 px-1 flex items-center justify-center">0</span>
+        </a>
+            <!-- Burger Menu Icon -->
+            <div class="block md:hidden">
+                <button id="menuToggle" class="text-white text-2xl w-12 h-12 -mx-3 -my-2">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <nav aria-label="Main" class="md:flex flex-wrap gap-y-4 md:ml-auto md:mr-4 text-lg font-semibold items-center hidden">
+                <a href="/watch-store/index.html" class="text-white hover:text-yellow-300 mx-4">Home</a>
+                <a href="/watch-store/products.html" class="text-white hover:text-yellow-300 mx-4">Products</a>
+                <a href="/watch-store/about.html" class="text-white hover:text-yellow-300 mx-4">About</a>
+                <a href="/watch-store/contact.html" class="text-white hover:text-yellow-300 mx-4">Contact</a>
+            </nav>
+            <!-- Hidden Menu for Mobile -->
+            <nav id="mobileMenu" aria-label="Main" class="absolute text-lg font-semibold top-full left-0 right-0 bg-blue-600 text-white shadow-lg z-10 w-auto md:hidden hidden pl-10">
+                <a href="/watch-store/index.html" class="block px-4 py-2 my-2 hover:text-yellow-300 ">Home</a>
+                <a href="/watch-store/products.html" class="block px-4 py-2 my-2 hover:text-yellow-300">Products</a>
+                <a href="/watch-store/about.html" class="block px-4 py-2 my-2 hover:text-yellow-300">About</a>
+                <a href="/watch-store/contact.html" class="block px-4 py-2 my-2 hover:text-yellow-300">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" tabindex="-1" class="flex-grow focus:outline-none">
+        <section class="bg-blue-800 text-white py-12 md:py-20">
+            <div class="container mx-auto px-4 text-center">
+                <img src="/watch-store/assets/icons/favicon-192.png" alt="" width="160" height="160" class="mx-auto mb-6">
+                <h1 class="text-4xl font-extrabold mb-4">Page not found</h1>
+                <p class="text-xl mb-8">We couldn’t find that page. The address may be mistyped, or the page may have moved.</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <a href="/watch-store/products.html" class="border border-yellow-500 bg-yellow-500 text-black py-2 px-4 rounded hover:bg-yellow-400 transition duration-300 ease-in-out">View all products</a>
+                    <a href="/watch-store/index.html" class="border border-white text-white py-2 px-4 rounded hover:bg-white hover:text-blue-800 transition duration-300 ease-in-out">Go to the home page</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-blue-600 text-white py-4">
+        <div class="container mx-auto text-center">
+            <p>&copy; Minute Masters. All rights reserved. <a href="/watch-store/about.html#privacy" class="inline-block px-2 py-1 -my-1 underline hover:text-yellow-300">Privacy</a></p>
+        </div>
+    </footer>
+
+    <!-- Scripts. With "defer" they download together and still run in this order. -->
+    <script defer src="/watch-store/JS/products.js?v=f27f6699"></script>
+    <script defer src="/watch-store/JS/cart.js?v=f3b18af3"></script>
+    <script defer src="/watch-store/JS/script.js?v=04436bf1"></script>
+</body>
+</html>

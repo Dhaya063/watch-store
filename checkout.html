@@ -2,35 +2,34 @@
 <html lang="en">
     <head>
         <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <!-- Security policy: only the site's own files may load, and no form can send anything. GitHub Pages can't send these rules as headers. -->
+        <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'">
+        <meta name="referrer" content="same-origin">
         <title>Demo Checkout | Minute Masters</title>
         <meta name="description" content="Minute Masters demo checkout">
+        <meta name="robots" content="noindex">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <!-- Tailwind CSS Link -->
-        <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-        <!-- Font Awesome CDN for Icons -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-        <!-- Optional: Custom CSS Link -->
-        <link rel="stylesheet" href="Tailwind/main.css">
+        <!-- Tab and home-screen icons, made from the logo with: npm run build:images -->
+        <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+        <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192.png">
+        <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+        <!-- Tailwind, icons and custom CSS. Edit Tailwind/main.css, then run: npm run build -->
+        <link rel="stylesheet" href="public/tailwind.css?v=485345d3">
     </head>
-<body class="bg-gray-100 font-sans min-h-screen flex flex-col">
+<body data-loading class="bg-gray-100 font-sans min-h-screen flex flex-col">
     <a href="#main" class="sr-only focus:not-sr-only"><span class="block bg-gray-800 text-white text-center font-semibold p-4">Skip to main content</span></a>
     <!-- Header -->
     <header class="relative bg-blue-600 text-white p-4 shadow-md">
         <div class="container mx-auto flex flex-wrap gap-y-4 justify-between items-center">
-            <h1 class="text-2xl font-bold md:flex-grow">Minute Masters</h1>
-         <!-- Logo -->
-        <!-- <div class="flex items-center">
-            <img class="h-20 w-auto" src="assets/logo/Minute-Masters-Logo.png" alt="Minute Masters Logo">
-        </div> -->
+            <p class="text-2xl font-bold md:flex-grow">Minute Masters</p>
          <!-- Cart Icon with Notification -->
          <a href="cart.html" id="cartLink" aria-label="Cart" class="relative ml-auto mr-6 md:order-last md:mr-2 hover:text-yellow-300">
             <i class="fas fa-shopping-cart text-2xl"></i>
-            <span id="cartCount" class="absolute -top-2 left-4 bg-red-600 text-white text-xs font-bold rounded-full h-5 px-1 flex items-center justify-center" style="min-width: 1.25rem;">0</span>
+            <span id="cartCount" class="absolute -top-2 left-4 bg-red-600 text-white text-xs font-bold rounded-full h-5 px-1 flex items-center justify-center">0</span>
         </a>
          <!-- Burger Menu Icon -->
          <div class="block md:hidden">
-            <button id="menuToggle" class="text-white text-2xl">
+            <button id="menuToggle" class="text-white text-2xl w-12 h-12 -mx-3 -my-2">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
@@ -56,9 +55,13 @@
     <main id="main" tabindex="-1" class="flex-grow focus:outline-none">
     <section class="py-16">
         <div class="container mx-auto px-4">
+            <noscript>
+                <h1 class="text-3xl font-bold mb-4 text-center">Demo Checkout</h1>
+                <p class="max-w-2xl mx-auto p-4 bg-yellow-100 border border-yellow-500 text-black text-center rounded-lg">The demo checkout needs JavaScript. Please enable it in your browser settings, then reload this page. No payment is ever taken.</p>
+            </noscript>
             <!-- Shown when the cart is empty or the address has an unknown product ID -->
             <div id="checkoutEmpty" class="hidden text-center">
-                <h2 id="emptyHeading" tabindex="-1" class="text-3xl font-bold mb-4 focus:outline-none">Nothing to check out</h2>
+                <h1 id="emptyHeading" tabindex="-1" class="text-3xl font-bold mb-4 focus:outline-none">Nothing to check out</h1>
                 <p id="emptyText" class="text-gray-700 mb-6">Add a watch to your cart, or select Buy Now on a watch.</p>
                 <a href="products.html" class="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-500 transition duration-300 ease-in-out">View all products</a>
             </div>
@@ -66,6 +69,7 @@
                 <strong>DEMO CHECKOUT.</strong> This store is a demonstration. No payment is taken, no watch is shipped, and the details you type are not saved or sent.
             </div>
             <div id="checkoutContent" class="hidden flex-col lg:flex-row lg:items-start">
+                <h1 class="sr-only">Demo Checkout</h1>
                 <!-- Order Summary -->
                 <div class="lg:w-1/2 bg-white p-6 rounded-lg shadow-md">
                     <div class="flex flex-wrap justify-between items-center mb-4">
@@ -133,14 +137,14 @@
             <!-- Shown after a demo order, and again after Refresh or Back -->
             <div id="orderComplete" class="hidden max-w-2xl mx-auto bg-white p-6 rounded-lg shadow-md">
                 <div class="p-4 mb-6 bg-green-100 border border-green-400 text-green-800 rounded-lg">
-                    <h2 id="completeHeading" tabindex="-1" class="text-2xl font-bold mb-2 focus:outline-none">Demo order complete</h2>
+                    <h1 id="completeHeading" tabindex="-1" class="text-2xl font-bold mb-2 focus:outline-none">Demo order complete</h1>
                     <p>No payment was taken and nothing will be shipped.</p>
                 </div>
-                <h3 class="text-xl font-bold mb-4">Your order</h3>
+                <h2 class="text-xl font-bold mb-4">Your order</h2>
                 <div id="completeItems" class="space-y-4"></div>
                 <div class="mt-6 flex flex-wrap justify-between text-lg font-semibold border-t border-gray-300 pt-4"><span>Total</span><span data-order-total></span></div>
                 <div class="mt-6">
-                    <h3 class="text-xl font-bold mb-2">Delivery details</h3>
+                    <h2 class="text-xl font-bold mb-2">Delivery details</h2>
                     <div id="deliveryDetails" class="mb-2 whitespace-pre-line break-words"></div>
                     <p id="deliveryNote" class="text-sm text-gray-700">Your name and address were not saved, so they are no longer shown.</p>
                 </div>
@@ -153,14 +157,14 @@
     <!-- Footer -->
     <footer class="bg-blue-600 text-white py-4">
         <div class="container mx-auto text-center">
-            <p>&copy; Minute Masters. All rights reserved.</p>
+            <p>&copy; Minute Masters. All rights reserved. <a href="about.html#privacy" class="inline-block px-2 py-1 -my-1 underline hover:text-yellow-300">Privacy</a></p>
         </div>
     </footer>
 
-    <!-- JavaScript File Link -->
-    <script src="JS/products.js"></script>
-    <script src="JS/cart.js"></script>
-    <script src="JS/script.js"></script>
-    <script src="JS/checkout.js"></script>
+    <!-- Scripts. With "defer" they download together and still run in this order. -->
+    <script defer src="JS/products.js?v=f27f6699"></script>
+    <script defer src="JS/cart.js?v=f3b18af3"></script>
+    <script defer src="JS/script.js?v=04436bf1"></script>
+    <script defer src="JS/checkout.js?v=40fd1153"></script>
 </body>
 </html>

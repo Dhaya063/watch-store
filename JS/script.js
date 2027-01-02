@@ -8,7 +8,6 @@ if (menuToggle && mobileMenu) {
     menuToggle.setAttribute('aria-label', 'Menu');
     menuToggle.setAttribute('aria-controls', 'mobileMenu');
     menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.classList.add('w-12', 'h-12', '-mx-3', '-my-2'); // Larger touch area without moving the icon
 
     const isMenuOpen = () => menuToggle.getAttribute('aria-expanded') === 'true';
 
@@ -56,6 +55,7 @@ if (menuToggle && mobileMenu) {
 const contactForm = document.getElementById('contactForm');
 
 if (contactForm) {
+    contactForm.querySelector('[type="submit"]').disabled = false; // Off until now, so the form can't be submitted without this script
     contactForm.addEventListener('submit', function (event) {
         event.preventDefault(); // Prevent actual form submission
         document.getElementById('contactMessage').textContent = 'Thanks for trying our demo form. Your message was not sent, because this store is a demonstration.';
@@ -63,8 +63,8 @@ if (contactForm) {
     });
 }
 
-// Product cards
-function createProductCard(product) {
+// Product cards. `loading` is passed on to createPhoto(). Use a `headingTag` one level below the heading above the cards.
+function createProductCard(product, loading, headingTag = 'h3') {
     const detailUrl = `product-detail.html?id=${product.id}`;
 
     const card = document.createElement('div');
@@ -74,13 +74,12 @@ function createProductCard(product) {
     imageLink.href = detailUrl;
     imageLink.className = 'product-link';
 
-    const image = document.createElement('img');
-    image.src = product.images[0];
+    const image = createPhoto(product.images[0], 256, loading);
     image.alt = product.name;
     image.className = 'w-full h-64 object-contain rounded-md mb-4 hover:transition duration-300 ease-in-out transform hover:scale-110';
     imageLink.appendChild(image);
 
-    const name = document.createElement('h3');
+    const name = document.createElement(headingTag);
     name.className = 'text-xl font-semibold mb-1';
     name.textContent = product.name;
 
@@ -120,10 +119,13 @@ function createProductCard(product) {
     return card;
 }
 
-// Fills every grid that has a data-products attribute:
-// "all" shows the whole catalogue, a comma-separated list of IDs shows those products in order.
-document.querySelectorAll('[data-products]').forEach(function (grid) {
-    const ids = grid.dataset.products;
-    const products = ids === 'all' ? PRODUCTS : ids.split(',').map(findProduct).filter(Boolean);
-    grid.append(...products.map(createProductCard));
+// Fills every grid that has a data-products attribute, a comma-separated list of product IDs, in that order.
+// Tailwind/main.css reserves the space for three cards. The Products page fills its own grid in listing.js.
+// The first photo on the home page loads first. Photos that are off the screen wait until the visitor scrolls near them.
+document.querySelectorAll('[data-products]').forEach(function (grid, gridIndex) {
+    const products = grid.dataset.products.split(',').map(findProduct).filter(Boolean);
+    grid.append(...products.map((product, index) => createProductCard(product, gridIndex + index === 0 ? 'first' : 'lazy')));
 });
+
+// The watch, cart and checkout pages hide the footer until their content is in place, so it doesn't jump.
+document.addEventListener('DOMContentLoaded', () => document.body.removeAttribute('data-loading'));

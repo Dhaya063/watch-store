@@ -2,34 +2,33 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- Security policy: only the site's own files may load, and no form can send anything. GitHub Pages can't send these rules as headers. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'">
+    <meta name="referrer" content="same-origin">
     <title>Your Cart | Minute Masters</title>
+    <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- Tailwind CSS Link -->
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <!-- Font Awesome CDN for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- Optional: Custom CSS Link -->
-    <link rel="stylesheet" href="Tailwind/main.css">
+    <!-- Tab and home-screen icons, made from the logo with: npm run build:images -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192.png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <!-- Tailwind, icons and custom CSS. Edit Tailwind/main.css, then run: npm run build -->
+    <link rel="stylesheet" href="public/tailwind.css?v=485345d3">
 </head>
-<body class="bg-gray-100 font-sans min-h-screen flex flex-col">
+<body data-loading class="bg-gray-100 font-sans min-h-screen flex flex-col">
     <a href="#main" class="sr-only focus:not-sr-only"><span class="block bg-gray-800 text-white text-center font-semibold p-4">Skip to main content</span></a>
     <!-- Header -->
     <header class="relative bg-blue-600 text-white p-4 shadow-md">
         <div class="container mx-auto flex flex-wrap gap-y-4 justify-between items-center">
-            <h1 class="text-2xl font-bold md:flex-grow">Minute Masters</h1>
-         <!-- Logo -->
-        <!-- <div class="flex items-center">
-            <img class="h-20 w-auto" src="assets/logo/Minute-Masters-Logo.png" alt="Minute Masters Logo">
-        </div> -->
+            <p class="text-2xl font-bold md:flex-grow">Minute Masters</p>
          <!-- Cart Icon with Notification -->
          <a href="cart.html" id="cartLink" aria-label="Cart" class="relative ml-auto mr-6 md:order-last md:mr-2 hover:text-yellow-300">
             <i class="fas fa-shopping-cart text-2xl"></i>
-            <span id="cartCount" class="absolute -top-2 left-4 bg-red-600 text-white text-xs font-bold rounded-full h-5 px-1 flex items-center justify-center" style="min-width: 1.25rem;">0</span>
+            <span id="cartCount" class="absolute -top-2 left-4 bg-red-600 text-white text-xs font-bold rounded-full h-5 px-1 flex items-center justify-center">0</span>
         </a>
          <!-- Burger Menu Icon -->
          <div class="block md:hidden">
-            <button id="menuToggle" class="text-white text-2xl">
+            <button id="menuToggle" class="text-white text-2xl w-12 h-12 -mx-3 -my-2">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
@@ -54,7 +53,8 @@
     <!-- Cart Section -->
     <section class="py-16 flex-grow">
         <div class="container mx-auto px-4">
-            <h2 id="cartHeading" tabindex="-1" class="text-3xl font-bold mb-8 text-center focus:outline-none">Your Cart</h2>
+            <h1 id="cartHeading" tabindex="-1" class="text-3xl font-bold mb-8 text-center focus:outline-none">Your Cart</h1>
+            <noscript><p class="max-w-2xl mx-auto p-4 bg-yellow-100 border border-yellow-500 text-black text-center rounded-lg">Your cart needs JavaScript. Please enable it in your browser settings, then reload this page.</p></noscript>
             <!-- Shown when the cart has no items -->
             <div id="cartEmpty" class="hidden text-center">
                 <p class="text-gray-700 mb-6">Your cart is empty.</p>
@@ -79,127 +79,14 @@
     <!-- Footer -->
     <footer class="bg-blue-600 text-white py-4">
         <div class="container mx-auto text-center">
-            <p>&copy; Minute Masters. All rights reserved.</p>
+            <p>&copy; Minute Masters. All rights reserved. <a href="about.html#privacy" class="inline-block px-2 py-1 -my-1 underline hover:text-yellow-300">Privacy</a></p>
         </div>
     </footer>
 
-    <!-- JavaScript File Link -->
-    <script src="JS/products.js"></script>
-    <script src="JS/cart.js"></script>
-    <script src="JS/script.js"></script>
-
-    <!-- JavaScript to Populate Cart Items -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const cartItems = document.getElementById('cartItems');
-
-            function createButton(label, ariaLabel, action, id, className) {
-                const button = document.createElement('button');
-                button.type = 'button';
-                button.textContent = label;
-                button.setAttribute('aria-label', ariaLabel);
-                button.dataset.action = action;
-                button.dataset.id = id;
-                button.className = className;
-                return button;
-            }
-
-            function createCartRow(line) {
-                const product = line.product;
-
-                const row = document.createElement('div');
-                row.className = 'bg-white p-4 rounded-lg shadow-md flex flex-wrap items-center gap-4';
-
-                const image = document.createElement('img');
-                image.src = product.images[0];
-                image.alt = '';
-                image.className = 'w-24 h-24 object-contain rounded-md';
-
-                const info = document.createElement('div');
-                info.className = 'flex-1';
-
-                const name = document.createElement('h3');
-                name.className = 'text-lg font-semibold';
-                const nameLink = document.createElement('a');
-                nameLink.href = `product-detail.html?id=${product.id}`;
-                nameLink.className = 'hover:underline';
-                nameLink.textContent = product.name;
-                name.appendChild(nameLink);
-
-                const price = document.createElement('p');
-                price.className = 'text-gray-700';
-                price.textContent = `${formatPrice(product.price)} each`;
-
-                const controls = document.createElement('div');
-                controls.className = 'flex flex-wrap items-center gap-3 mt-2';
-
-                const stepper = document.createElement('div');
-                stepper.className = 'flex items-center border border-gray-300 rounded';
-                const stepClass = 'w-10 h-10 font-bold hover:bg-gray-100';
-                const decrease = createButton('\u2212', `Decrease ${product.name} quantity`, 'decrease', product.id, stepClass);
-                const increase = createButton('+', `Increase ${product.name} quantity`, 'increase', product.id, stepClass);
-                decrease.disabled = line.quantity <= 1;
-                increase.disabled = line.quantity >= MAX_QUANTITY;
-                [decrease, increase].forEach(function (button) {
-                    if (button.disabled) {
-                        button.classList.add('opacity-50', 'cursor-not-allowed');
-                    }
-                });
-                const quantity = document.createElement('span');
-                quantity.className = 'w-8 text-center';
-                quantity.textContent = line.quantity;
-                stepper.append(decrease, quantity, increase);
-
-                const remove = createButton('Remove', `Remove ${product.name} from cart`, 'remove', product.id,
-                    'bg-red-600 text-white py-1 px-3 rounded hover:bg-red-500');
-                controls.append(stepper, remove);
-
-                const total = document.createElement('p');
-                total.className = 'text-lg font-semibold mt-2';
-                total.textContent = formatPrice(line.total);
-
-                info.append(name, price, controls, total);
-                row.append(image, info);
-                return row;
-            }
-
-            function renderCart() {
-                const lines = getCartLines(readCart());
-                const focused = cartItems.contains(document.activeElement) ? document.activeElement.dataset : null;
-
-                document.getElementById('cartEmpty').classList.toggle('hidden', lines.length > 0);
-                document.getElementById('cartContent').classList.toggle('hidden', lines.length === 0);
-                cartItems.replaceChildren(...lines.map(createCartRow));
-
-                const subtotal = formatPrice(getSubtotal(lines));
-                document.getElementById('cartSubtotal').textContent = subtotal;
-                document.getElementById('cartTotal').textContent = subtotal; // No shipping or tax
-
-                // Rows are rebuilt, so put keyboard focus back where it was.
-                if (focused) {
-                    const buttons = [...cartItems.querySelectorAll('button:not(:disabled)')].filter(button => button.dataset.id === focused.id);
-                    const target = buttons.find(button => button.dataset.action === focused.action) || buttons[0];
-                    (target || document.getElementById('cartHeading')).focus();
-                }
-            }
-
-            cartItems.addEventListener('click', function(event) {
-                const button = event.target.closest('button');
-                if (!button) {
-                    return;
-                }
-                const { action, id } = button.dataset;
-                const saved = action === 'remove'
-                    ? removeFromCart(id)
-                    : changeCartQuantity(id, action === 'increase' ? 1 : -1);
-                if (!saved) {
-                    showCartMessage(CART_SAVE_ERROR);
-                }
-            });
-
-            document.addEventListener('cartchange', renderCart);
-            renderCart();
-        });
-    </script>
+    <!-- Scripts. With "defer" they download together and still run in this order. -->
+    <script defer src="JS/products.js?v=f27f6699"></script>
+    <script defer src="JS/cart.js?v=f3b18af3"></script>
+    <script defer src="JS/script.js?v=04436bf1"></script>
+    <script defer src="JS/cart-page.js?v=85acc819"></script>
 </body>
 </html>
