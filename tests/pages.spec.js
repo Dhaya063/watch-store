@@ -26,6 +26,9 @@ for (const [address, title] of Object.entries(PAGES)) {
     await expect.poll(() => page.evaluate(() => [...document.images].filter(image => !image.complete || !image.naturalWidth).map(image => image.src))).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 
+    const gap = await page.evaluate(() => document.querySelector('footer').getBoundingClientRect().top - document.querySelector('main').lastElementChild.getBoundingClientRect().bottom);
+    expect(gap, 'the footer must sit below the content').toBeGreaterThanOrEqual(0);
+
     expect(await page.locator('.fas, .fa-solid, .fab').count()).toBeGreaterThan(1);
     expect(await page.evaluate(findMissingIcons)).toEqual([]);
 
