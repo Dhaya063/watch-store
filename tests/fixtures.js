@@ -1,17 +1,12 @@
 // Shared set-up. Every test fails if its page reports a browser error, misses a file or sends data anywhere.
 const base = require('@playwright/test');
 
-// Stands in for Font Awesome, with icons as wide as the real ones so the layout is the same.
-const ICONS = '.fas, .fab, .fa-solid { display: inline-block; width: 1.125em; }';
-const TAILWIND = require.resolve('tailwindcss/dist/tailwind.min.css');
-
 exports.expect = base.expect;
 
 exports.test = base.test.extend({
   page: async ({ page, baseURL }, use) => {
-    // The pages load two stylesheets from outside servers. Local copies keep the tests independent of them.
-    await page.route('https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/**', route => route.fulfill({ path: TAILWIND }));
-    await page.route('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/**', route => route.fulfill({ contentType: 'text/css', body: ICONS }));
+    // Every outside server is blocked, so the tests also prove that the site needs none.
+    await page.route(url => !url.href.startsWith(baseURL), route => route.abort());
 
     const problems = [];
     page.on('pageerror', error => problems.push(`Script error: ${error.message}`));
@@ -26,8 +21,7 @@ exports.test = base.test.extend({
       }
     });
     page.on('request', request => {
-      const isKnown = request.url().startsWith(baseURL)
-        || /^(data:|https:\/\/cdn\.jsdelivr\.net\/|https:\/\/cdnjs\.cloudflare\.com\/)/.test(request.url());
+      const isKnown = /^(data|blob):/.test(request.url()) || request.url().startsWith(baseURL);
       if (request.method() !== 'GET' || !isKnown) {
         problems.push(`Unexpected request: ${request.method()} ${request.url()}`);
       }

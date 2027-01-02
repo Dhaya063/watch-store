@@ -10,6 +10,12 @@ const PAGES = {
   'checkout.html?id=movado': 'Demo Checkout | Minute Masters',
 };
 
+// Lists icons that have no character set or whose font didn't load.
+const findMissingIcons = () => document.fonts.ready.then(() => [...document.querySelectorAll('.fas, .fa-solid, .fab')].filter(function (icon) {
+  const { content, fontFamily, fontWeight } = getComputedStyle(icon, '::before');
+  return !/^"[\uf000-\uf8ff]"$/.test(content) || !document.fonts.check(`${fontWeight} 16px ${fontFamily}`, content[1]);
+}).map(icon => icon.className));
+
 for (const [address, title] of Object.entries(PAGES)) {
   test(`${address} loads with its images, working links and no sideways scrolling`, async ({ page, request }) => {
     await page.goto(address);
@@ -18,6 +24,9 @@ for (const [address, title] of Object.entries(PAGES)) {
 
     await expect.poll(() => page.evaluate(() => [...document.images].filter(image => !image.complete || !image.naturalWidth).map(image => image.src))).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+
+    expect(await page.locator('.fas, .fa-solid, .fab').count()).toBeGreaterThan(1);
+    expect(await page.evaluate(findMissingIcons)).toEqual([]);
 
     const links = await page.evaluate(() => [...new Set([...document.links].map(link => link.href.split('#')[0]))].filter(link => link.startsWith(location.origin)));
     for (const link of links) {
@@ -43,8 +52,10 @@ test('gallery moves between photos', async ({ page }) => {
   await expect(page.getByLabel('Previous image')).toBeDisabled();
   await page.getByLabel('Next image').click();
   await expect(page.locator('#imageStatus')).toHaveText('Image 2 of 4');
+  await expect(page.getByLabel('Previous image')).toHaveCSS('opacity', '1');
   await page.getByLabel('Show image 4 of 4').click();
   await expect(page.getByLabel('Next image')).toBeDisabled();
+  await expect(page.getByLabel('Next image')).toHaveCSS('opacity', '0.5');
 });
 
 test('an unknown watch shows a message', async ({ page }) => {
