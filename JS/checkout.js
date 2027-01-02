@@ -19,8 +19,7 @@ function createOrderRow(line) {
     const row = document.createElement('div');
     row.className = 'flex flex-wrap items-center gap-4';
 
-    const image = document.createElement('img');
-    image.src = line.product.images[0];
+    const image = createPhoto(line.product.images[0], 96);
     image.alt = '';
     image.className = 'w-24 h-24 object-contain rounded-md';
 

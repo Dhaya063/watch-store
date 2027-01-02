@@ -106,8 +106,7 @@
                 const row = document.createElement('div');
                 row.className = 'bg-white p-4 rounded-lg shadow-md flex flex-wrap items-center gap-4';
 
-                const image = document.createElement('img');
-                image.src = product.images[0];
+                const image = createPhoto(product.images[0], 96);
                 image.alt = '';
                 image.className = 'w-24 h-24 object-contain rounded-md';
 

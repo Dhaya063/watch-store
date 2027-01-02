@@ -63,8 +63,8 @@ if (contactForm) {
     });
 }
 
-// Product cards
-function createProductCard(product) {
+// Product cards. `loading` is passed on to createPhoto().
+function createProductCard(product, loading) {
     const detailUrl = `product-detail.html?id=${product.id}`;
 
     const card = document.createElement('div');
@@ -74,8 +74,7 @@ function createProductCard(product) {
     imageLink.href = detailUrl;
     imageLink.className = 'product-link';
 
-    const image = document.createElement('img');
-    image.src = product.images[0];
+    const image = createPhoto(product.images[0], 256, loading);
     image.alt = product.name;
     image.className = 'w-full h-64 object-contain rounded-md mb-4 hover:transition duration-300 ease-in-out transform hover:scale-110';
     imageLink.appendChild(image);
@@ -122,8 +121,9 @@ function createProductCard(product) {
 
 // Fills every grid that has a data-products attribute:
 // "all" shows the whole catalogue, a comma-separated list of IDs shows those products in order.
-document.querySelectorAll('[data-products]').forEach(function (grid) {
+// The first photo on the home page loads first. Photos that are off the screen wait until the visitor scrolls near them.
+document.querySelectorAll('[data-products]').forEach(function (grid, gridIndex) {
     const ids = grid.dataset.products;
     const products = ids === 'all' ? PRODUCTS : ids.split(',').map(findProduct).filter(Boolean);
-    grid.append(...products.map(createProductCard));
+    grid.append(...products.map((product, index) => createProductCard(product, ids !== 'all' && gridIndex + index === 0 ? 'first' : 'lazy')));
 });

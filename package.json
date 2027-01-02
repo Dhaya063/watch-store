@@ -5,6 +5,7 @@
   "description": "Minute Masters, a demonstration watch store",
   "scripts": {
     "build": "tailwindcss build -i Tailwind/main.css -o public/tailwind.css --minify",
+    "build:images": "node scripts/build-images.js",
     "test": "playwright test"
   },
   "license": "ISC",
@@ -12,6 +13,7 @@
     "@playwright/test": "1.66.1",
     "autoprefixer": "^10.7.1",
     "postcss": "^8.5.35",
+    "sharp": "0.35.6",
     "tailwindcss": "2.2.19"
   }
 }

@@ -4,6 +4,7 @@ const searchInput = document.getElementById('search');
 const priceMenu = document.getElementById('price');
 const sortMenu = document.getElementById('sort');
 const categoryButtons = [...document.querySelectorAll('[data-category]')];
+const productCards = [...document.querySelectorAll('#productGrid .product-card')]; // Made in script.js, in catalogue order
 let selectedCategory = '';
 
 function selectCategory(category) {
@@ -49,7 +50,7 @@ function saveChoicesToUrl(choices) {
 function showProducts() {
     const choices = { search: searchInput.value, category: selectedCategory, price: priceMenu.value, sort: sortMenu.value };
     const products = findProducts(choices);
-    document.getElementById('productGrid').replaceChildren(...products.map(createProductCard));
+    document.getElementById('productGrid').replaceChildren(...products.map(product => productCards[PRODUCTS.indexOf(product)]));
     document.getElementById('noResults').classList.toggle('hidden', products.length > 0);
     const count = `Showing ${products.length} of ${PRODUCTS.length} watches`;
     const isSimilar = products.length > 0 && !hasExactMatch(choices.search);

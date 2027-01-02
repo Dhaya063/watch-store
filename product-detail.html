@@ -143,13 +143,12 @@
             document.getElementById('addToCart').dataset.addToCart = product.id;
             document.getElementById('buyNow').href = `checkout.html?id=${product.id}`;
 
-            document.getElementById('relatedGrid').append(...getRelatedProducts(product, 3).map(createProductCard));
+            document.getElementById('relatedGrid').append(...getRelatedProducts(product, 3).map(related => createProductCard(related, 'lazy')));
             document.getElementById('relatedProducts').classList.remove('hidden');
 
             // Populate carousel and thumbnails with images
-            product.images.forEach(function(image, index) {
-                const slide = document.createElement('img');
-                slide.src = image;
+            product.images.forEach(function(photo, index) {
+                const slide = createPhoto(photo, 384, index === 0 ? 'first' : 'lazy');
                 slide.alt = `${product.name}, image ${index + 1} of ${product.images.length}`;
                 slide.className = 'w-full flex-shrink-0 h-96 object-contain rounded-md';
                 carousel.appendChild(slide);
@@ -158,13 +157,17 @@
                 thumbnail.type = 'button';
                 thumbnail.setAttribute('aria-label', `Show image ${index + 1} of ${product.images.length}`);
                 thumbnail.className = 'w-16 h-16 p-1 bg-white border-2 rounded-md';
-                const picture = document.createElement('img');
-                picture.src = image;
+                const picture = createPhoto(photo, 52);
                 picture.alt = '';
                 picture.className = 'w-full h-full object-contain';
                 thumbnail.appendChild(picture);
                 thumbnail.addEventListener('click', () => showImage(index));
                 thumbnails.appendChild(thumbnail);
+            });
+
+            // Once the page has loaded, fetch the other photos so the arrows never show an empty space.
+            window.addEventListener('load', function() {
+                [...carousel.children].forEach(slide => slide.loading = 'eager');
             });
 
             function updateCarousel() {
