@@ -22,6 +22,7 @@ for (const [address, title] of Object.entries(PAGES)) {
     await expect(page).toHaveTitle(title);
     await expect(page.locator('main')).toBeVisible();
 
+    await page.evaluate(() => [...document.images].forEach(image => image.loading = 'eager')); // Don't wait for scrolling
     await expect.poll(() => page.evaluate(() => [...document.images].filter(image => !image.complete || !image.naturalWidth).map(image => image.src))).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 
