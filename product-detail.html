@@ -5,6 +5,17 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>Minute Masters</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The script below adds each watch's own title, description and canonical address.
+         Sharing apps don't run scripts, so every watch link shows this general preview. It has no og:url, which would point them all at one page. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Minute Masters">
+    <meta property="og:title" content="Minute Masters | Demonstration Watch Store">
+    <meta property="og:description" content="Minute Masters is a demonstration watch store. Browse nine watches for men and women and try the full shopping experience. No real orders or payments are taken.">
+    <meta property="og:image" content="https://dhaya063.github.io/watch-store/assets/social/minute-masters-sharing.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Minute Masters logo on a blue background, with the words Demonstration watch store">
+    <meta name="twitter:card" content="summary_large_image">
     <!-- Tailwind, icons and custom CSS. Edit Tailwind/main.css, then run: npm run build -->
     <link rel="stylesheet" href="public/tailwind.css">
 </head>
@@ -111,6 +122,10 @@
     
     <!-- JavaScript to Populate Product Details and Carousel -->
     <script>
+        function addToHead(tagName, attributes) {
+            document.head.append(Object.assign(document.createElement(tagName), attributes));
+        }
+
         document.addEventListener('DOMContentLoaded', function() {
             const carousel = document.getElementById('carousel');
             const prevButton = document.getElementById('prevButton');
@@ -127,6 +142,7 @@
             const product = getProductFromUrl();
 
             if (!product) {
+                addToHead('meta', { name: 'robots', content: 'noindex' }); // Keep unknown addresses out of search results
                 document.getElementById('productNotFound').classList.remove('hidden');
                 return;
             }
@@ -135,7 +151,9 @@
             productContent.classList.remove('hidden');
             productContent.classList.add('flex');
 
-            document.title = `${product.name} | Minute Masters`;
+            document.title = `${product.seoTitle} | Minute Masters Demo`;
+            addToHead('meta', { name: 'description', content: `${product.seoDescription} Shown in a demonstration store, not for sale.` });
+            addToHead('link', { rel: 'canonical', href: `https://dhaya063.github.io/watch-store/product-detail.html?id=${product.id}` });
             document.getElementById('productName').textContent = product.name;
             document.getElementById('productDetail').textContent = product.detail;
             document.getElementById('productPrice').textContent = formatPrice(product.price);

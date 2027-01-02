@@ -8,7 +8,7 @@ test('adds watches from the list and a watch page, and remembers them', async ({
   await page.locator('#addToCart').click();
   await expect(page.locator('#cartCount')).toHaveText('2');
   await page.goto('cart.html');
-  await expect(page.locator('#cartItems h3')).toHaveText(['Movado', 'G-Shock']);
+  await expect(page.locator('#cartItems h2')).toHaveText(['Movado', 'G-Shock']);
   await expect(page.locator('#cartTotal')).toHaveText('₹90,120');
 });
 
@@ -40,7 +40,7 @@ test('stops at 10 of each watch', async ({ page }) => {
 test('ignores damaged or unknown saved data', async ({ page }) => {
   await fillCart(page, { nope: 1, movado: 2, coach: -3 });
   await page.goto('cart.html');
-  await expect(page.locator('#cartItems h3')).toHaveText(['Movado']);
+  await expect(page.locator('#cartItems h2')).toHaveText(['Movado']);
   await page.evaluate(() => localStorage.setItem('minuteMastersCart', '{broken'));
   await page.reload();
   await expect(page.getByText('Your cart is empty.')).toBeVisible();

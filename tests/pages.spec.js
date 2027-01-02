@@ -1,11 +1,11 @@
 const { test, expect } = require('./fixtures');
 
 const PAGES = {
-  'index.html': 'Minute Masters | Watch Store',
-  'products.html': 'Products | Minute Masters',
-  'product-detail.html?id=movado': 'Movado | Minute Masters',
-  'about.html': 'About | Minute Masters',
-  'contact.html': 'Contact | Minute Masters',
+  'index.html': 'Minute Masters | Demonstration Watch Store',
+  'products.html': 'All Watches | Minute Masters Demo Store',
+  'product-detail.html?id=movado': 'Movado Bold Fusion Men’s Watch | Minute Masters Demo',
+  'about.html': 'About Us | Minute Masters Demo Store',
+  'contact.html': 'Contact | Minute Masters Demo Store',
   'cart.html': 'Your Cart | Minute Masters',
   'checkout.html?id=movado': 'Demo Checkout | Minute Masters',
 };

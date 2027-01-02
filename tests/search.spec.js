@@ -1,6 +1,6 @@
 const { test, expect } = require('./fixtures');
 
-const names = page => page.locator('#productGrid h3');
+const names = page => page.locator('#productGrid h2');
 
 test.beforeEach(async ({ page }) => {
   await page.goto('products.html');

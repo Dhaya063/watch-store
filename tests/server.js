@@ -11,6 +11,7 @@ const TYPES = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.png': 'image/png',
+  '.xml': 'application/xml',
 };
 
 http.createServer(function (request, response) {

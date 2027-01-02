@@ -5,6 +5,7 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <title>Demo Checkout | Minute Masters</title>
         <meta name="description" content="Minute Masters demo checkout">
+        <meta name="robots" content="noindex">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <!-- Tailwind, icons and custom CSS. Edit Tailwind/main.css, then run: npm run build -->
         <link rel="stylesheet" href="public/tailwind.css">
@@ -14,7 +15,7 @@
     <!-- Header -->
     <header class="relative bg-blue-600 text-white p-4 shadow-md">
         <div class="container mx-auto flex flex-wrap gap-y-4 justify-between items-center">
-            <h1 class="text-2xl font-bold md:flex-grow">Minute Masters</h1>
+            <p class="text-2xl font-bold md:flex-grow">Minute Masters</p>
          <!-- Logo -->
         <!-- <div class="flex items-center">
             <img class="h-20 w-auto" src="assets/logo/Minute-Masters-Logo.png" alt="Minute Masters Logo">
@@ -54,7 +55,7 @@
         <div class="container mx-auto px-4">
             <!-- Shown when the cart is empty or the address has an unknown product ID -->
             <div id="checkoutEmpty" class="hidden text-center">
-                <h2 id="emptyHeading" tabindex="-1" class="text-3xl font-bold mb-4 focus:outline-none">Nothing to check out</h2>
+                <h1 id="emptyHeading" tabindex="-1" class="text-3xl font-bold mb-4 focus:outline-none">Nothing to check out</h1>
                 <p id="emptyText" class="text-gray-700 mb-6">Add a watch to your cart, or select Buy Now on a watch.</p>
                 <a href="products.html" class="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-500 transition duration-300 ease-in-out">View all products</a>
             </div>
@@ -62,6 +63,7 @@
                 <strong>DEMO CHECKOUT.</strong> This store is a demonstration. No payment is taken, no watch is shipped, and the details you type are not saved or sent.
             </div>
             <div id="checkoutContent" class="hidden flex-col lg:flex-row lg:items-start">
+                <h1 class="sr-only">Demo Checkout</h1>
                 <!-- Order Summary -->
                 <div class="lg:w-1/2 bg-white p-6 rounded-lg shadow-md">
                     <div class="flex flex-wrap justify-between items-center mb-4">
@@ -129,14 +131,14 @@
             <!-- Shown after a demo order, and again after Refresh or Back -->
             <div id="orderComplete" class="hidden max-w-2xl mx-auto bg-white p-6 rounded-lg shadow-md">
                 <div class="p-4 mb-6 bg-green-100 border border-green-400 text-green-800 rounded-lg">
-                    <h2 id="completeHeading" tabindex="-1" class="text-2xl font-bold mb-2 focus:outline-none">Demo order complete</h2>
+                    <h1 id="completeHeading" tabindex="-1" class="text-2xl font-bold mb-2 focus:outline-none">Demo order complete</h1>
                     <p>No payment was taken and nothing will be shipped.</p>
                 </div>
-                <h3 class="text-xl font-bold mb-4">Your order</h3>
+                <h2 class="text-xl font-bold mb-4">Your order</h2>
                 <div id="completeItems" class="space-y-4"></div>
                 <div class="mt-6 flex flex-wrap justify-between text-lg font-semibold border-t border-gray-300 pt-4"><span>Total</span><span data-order-total></span></div>
                 <div class="mt-6">
-                    <h3 class="text-xl font-bold mb-2">Delivery details</h3>
+                    <h2 class="text-xl font-bold mb-2">Delivery details</h2>
                     <div id="deliveryDetails" class="mb-2 whitespace-pre-line break-words"></div>
                     <p id="deliveryNote" class="text-sm text-gray-700">Your name and address were not saved, so they are no longer shown.</p>
                 </div>

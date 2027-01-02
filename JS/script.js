@@ -62,8 +62,8 @@ if (contactForm) {
     });
 }
 
-// Product cards. `loading` is passed on to createPhoto().
-function createProductCard(product, loading) {
+// Product cards. `loading` is passed on to createPhoto(). Use a `headingTag` one level below the heading above the cards.
+function createProductCard(product, loading, headingTag = 'h3') {
     const detailUrl = `product-detail.html?id=${product.id}`;
 
     const card = document.createElement('div');
@@ -78,7 +78,7 @@ function createProductCard(product, loading) {
     image.className = 'w-full h-64 object-contain rounded-md mb-4 hover:transition duration-300 ease-in-out transform hover:scale-110';
     imageLink.appendChild(image);
 
-    const name = document.createElement('h3');
+    const name = document.createElement(headingTag);
     name.className = 'text-xl font-semibold mb-1';
     name.textContent = product.name;
 
