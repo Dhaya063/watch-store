@@ -10,29 +10,55 @@ if (menuToggle && mobileMenu) {
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.classList.add('w-12', 'h-12', '-mx-3', '-my-2'); // Larger touch area without moving the icon
 
-    menuToggle.addEventListener('click', function () {
-        const isHidden = mobileMenu.classList.toggle('hidden');
+    const isMenuOpen = () => menuToggle.getAttribute('aria-expanded') === 'true';
+
+    // Reaches the bottom of the visible screen. CSS heights ignore the toolbar in Safari on iPhone.
+    function fitMenu() {
+        const top = menuToggle.closest('header').getBoundingClientRect().bottom;
+        mobileMenu.style.minHeight = `${window.innerHeight - top}px`;
+    }
+
+    function setMenuOpen(isOpen) {
+        mobileMenu.classList.toggle('hidden', !isOpen);
         const icon = menuToggle.querySelector('i');
-        icon.classList.toggle('fa-bars', isHidden);
-        icon.classList.toggle('fa-times', !isHidden);
-        menuToggle.setAttribute('aria-expanded', !isHidden);
+        icon.classList.toggle('fa-bars', !isOpen);
+        icon.classList.toggle('fa-times', isOpen);
+        menuToggle.setAttribute('aria-expanded', isOpen);
+        if (isOpen) {
+            fitMenu();
+        }
+    }
+
+    menuToggle.addEventListener('click', () => setMenuOpen(!isMenuOpen()));
+
+    window.addEventListener('resize', function () {
+        if (isMenuOpen()) {
+            fitMenu();
+        }
+    });
+
+    // The open menu covers the page, so close it when keyboard focus moves on.
+    document.addEventListener('focusin', function (event) {
+        if (isMenuOpen() && !mobileMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+            setMenuOpen(false);
+        }
     });
 
     document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
-            menuToggle.click();
+        if (event.key === 'Escape' && isMenuOpen()) {
+            setMenuOpen(false);
             menuToggle.focus();
         }
     });
 }
 
-// Contact form success message
+// Contact form. This is a demo, so nothing is sent.
 const contactForm = document.getElementById('contactForm');
 
 if (contactForm) {
     contactForm.addEventListener('submit', function (event) {
         event.preventDefault(); // Prevent actual form submission
-        document.getElementById('successMessage').classList.remove('hidden');
+        document.getElementById('contactMessage').textContent = 'Thanks for trying our demo form. Your message was not sent, because this store is a demonstration.';
         contactForm.reset();
     });
 }
@@ -76,7 +102,7 @@ function createProductCard(product) {
     addButton.dataset.addToCart = product.id; // Handled in cart.js
     addButton.className = 'bg-yellow-500 text-black py-2 px-4 rounded hover:bg-yellow-400 transition duration-300 ease-in-out';
     addButton.textContent = 'Add to Cart';
-    addButton.setAttribute('aria-label', `Add ${product.name} to cart`);
+    addButton.setAttribute('aria-label', `Add to Cart: ${product.name}`); // Starts with the visible words, for voice control
 
     const actions = document.createElement('div');
     actions.className = 'flex flex-wrap justify-center gap-2';

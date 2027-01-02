@@ -19,7 +19,8 @@ const PRODUCTS = [
         name: "G-Shock",
         detail: "Men | G-Shock",
         price: 15495,
-        description: "Discover rugged durability and sleek style with the Casio G-Shock Men Analog-Digital watch. It is designed for formal and casual settings and features a robust resin case and mineral glass for enhanced durability. With 200m water resistance and reliable quartz movement, it's built to withstand various environments. The round dial in black with silver accents offers a modern analog-digital display, complemented by a comfortable resin bracelet in black and silver tones. Complete with unique features like an alarm, this timepiece ensures functionality and fashion-forward appeal for the modern man",
+        keywords: "Casio", // Extra words for search, not shown on the page
+        description: "Discover rugged durability and sleek style with the Casio G-Shock Men Analog-Digital watch. It is designed for formal and casual settings and features a robust resin case and mineral glass for enhanced durability. With 200m water resistance and reliable quartz movement, it's built to withstand various environments. The green dial offers a modern analog-digital display, complemented by a comfortable dark green resin strap. Complete with unique features like an alarm, this timepiece ensures functionality and fashion-forward appeal for the modern man",
         images: [
             "assets/products/product2/Watch-2.jpg",
             "assets/products/product2/Watch-2.1.jpg",
@@ -32,7 +33,7 @@ const PRODUCTS = [
         name: "Coach",
         detail: "Women | Cadie",
         price: 22995,
-        description: "Add a touch of elegance to your party ensemble with the Coach Cadie collection's sophisticated women's watch. Featuring a distinctive green dial with white accents, this 18mm rectangular timepiece is designed to make a statement. The stainless steel case and rose gold bracelet, highlighted by white details, offer a chic and modern look. With mineral glass crystal and water resistance up to 30 meters, this watch ensures style and durability. The reliable 2-hand quartz movement guarantees precise timekeeping, making it the perfect accessory for any party occasion",
+        description: "Add a touch of elegance to your party ensemble with the Coach Cadie collection's sophisticated women's watch. Featuring a distinctive green dial with rose gold-tone accents, this 18mm rectangular timepiece is designed to make a statement. The case and rose gold bracelet offer a chic and modern look. With mineral glass crystal and water resistance up to 30 meters, this watch ensures style and durability. The reliable 2-hand quartz movement guarantees precise timekeeping, making it the perfect accessory for any party occasion",
         images: [
             "assets/products/product3/Watch-3.jpg",
             "assets/products/product3/Watch-3.1.jpg",
@@ -58,7 +59,7 @@ const PRODUCTS = [
         name: "Balmain",
         detail: "Women | Lady",
         price: 42700,
-        description: "A must-have timepiece for all watch aficionados, this women's analog watch from Balmain will be a perfect pick. Its strap vaunts a silver hue that enhances the look of the watch. Housed in a case, the brown round dial is protected by a sapphire glass. It showcases plain 3-hand, and a crown for time adjustment.",
+        description: "A must-have timepiece for all watch aficionados, this women's analog watch from Balmain will be a perfect pick. Its two-tone silver and rose gold bracelet enhances the look of the watch. Housed in a case, the brown round dial is protected by a sapphire glass. It showcases plain 3-hand, and a crown for time adjustment.",
         images: [
             "assets/products/product5/Watch-5.jpg",
             "assets/products/product5/Watch-5.1.jpg",
@@ -95,7 +96,7 @@ const PRODUCTS = [
     {
         id: "u-boat",
         name: "U Boat",
-        detail: "Men | VIOL ROSE",
+        detail: "Men | Sommerso",
         price: 363000,
         description: "The round case is 46 mm wide as well as 17 mm high and adorns, of course, depending on individual taste, almost every wrist. From the case, the rotating, left sided bezel stands out discreetly, as well as the screw down crown. The caseback of the watch is a stainless steel caseback, screwed, which is the final touch for an appealing design.",
         images: [
@@ -110,7 +111,7 @@ const PRODUCTS = [
         name: "Tommy Hilfiger",
         detail: "Women | Natalie",
         price: 13500,
-        description: "A chic wristwatch, a sporty watch or a trendy watch with an interchangeable strap At Brandfield you have a wide choice of the finest watch brands for your unique look. Go for a watch that suits you and enjoy it for years.",
+        description: "A women's analog watch from Tommy Hilfiger with a grey sunray dial, rose gold-tone hands, a stone-set bezel and a grey metal bracelet.",
         images: [
             "assets/products/product9/Watch-9.jpg",
             "assets/products/product9/Watch-9.1.jpg",
@@ -165,6 +166,56 @@ function matchesSearch(product, search) {
     return isWordMatch || compactName.startsWith(query.replace(/ /g, ''));
 }
 
+// Everyday words for the two main categories.
+const CATEGORY_WORDS = {
+    man: 'men', male: 'men', gents: 'men',
+    woman: 'women', female: 'women', ladies: 'women',
+};
+
+function useCategoryWords(search) {
+    return search.split(/\s+/).map(word => CATEGORY_WORDS[normalizeText(word)] || word).join(' ');
+}
+
+// Counts the typing mistakes between two words: a missing, extra, wrong or swapped letter is one each.
+function countTypos(a, b) {
+    const rows = [Array.from({ length: b.length + 1 }, (_, j) => j)];
+    for (let i = 1; i <= a.length; i++) {
+        rows[i] = [i];
+        for (let j = 1; j <= b.length; j++) {
+            const change = a[i - 1] === b[j - 1] ? 0 : 1;
+            rows[i][j] = Math.min(rows[i - 1][j] + 1, rows[i][j - 1] + 1, rows[i - 1][j - 1] + change);
+            if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+                rows[i][j] = Math.min(rows[i][j], rows[i - 2][j - 2] + 1);
+            }
+        }
+    }
+    return rows[a.length][b.length];
+}
+
+// Words of 4 to 6 letters may have one mistake and longer words two. Shorter words must be exact.
+function isSimilarWord(typed, word) {
+    const length = Math.min(typed.length, word.length);
+    const allowed = length < 4 ? 0 : length < 7 ? 1 : 2;
+    return word.startsWith(typed) || countTypos(typed, word) <= allowed;
+}
+
+// Compares names, collections and categories only. Descriptions would add unrelated watches.
+function isSimilarProduct(product, search) {
+    const query = normalizeText(search);
+    if (!query) {
+        return false;
+    }
+    const collection = product.detail.split('|')[1];
+    const words = normalizeText([product.name, product.detail, `${getCategory(product)}s watches`, product.keywords || ''].join(' ')).split(' ');
+    const joinedNames = [product.name, collection].map(name => normalizeText(name).replace(/ /g, '')); // e.g. "snowstar"
+    return query.split(' ').every(term => words.some(word => isSimilarWord(term, word)))
+        || joinedNames.some(name => isSimilarWord(query.replace(/ /g, ''), name));
+}
+
+function hasExactMatch(search) {
+    return PRODUCTS.some(product => matchesSearch(product, useCategoryWords(search)));
+}
+
 // Keys match the option values of the price menu in products.html.
 const PRICE_RANGES = {
     'under-25000': price => price < 25000,
@@ -180,9 +231,12 @@ const SORT_ORDERS = {
 };
 
 // Empty choices are ignored. Without a sort choice, products stay in catalogue order.
+// Similar names are used only when nothing in the catalogue matches the search exactly.
 function findProducts({ search = '', category = '', price = '', sort = '' }) {
+    const words = useCategoryWords(search);
+    const isMatch = hasExactMatch(search) ? matchesSearch : isSimilarProduct;
     const products = PRODUCTS.filter(function (product) {
-        return matchesSearch(product, search)
+        return isMatch(product, words)
             && (!category || isInCategory(product, category))
             && (!price || PRICE_RANGES[price](product.price));
     });

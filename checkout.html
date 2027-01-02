@@ -14,6 +14,7 @@
         <link rel="stylesheet" href="Tailwind/main.css">
     </head>
 <body class="bg-gray-100 font-sans min-h-screen flex flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only"><span class="block bg-gray-800 text-white text-center font-semibold p-4">Skip to main content</span></a>
     <!-- Header -->
     <header class="relative bg-blue-600 text-white p-4 shadow-md">
         <div class="container mx-auto flex flex-wrap gap-y-4 justify-between items-center">
@@ -33,26 +34,26 @@
                 <i class="fas fa-bars"></i>
             </button>
         </div>
-        <nav class="md:flex flex-wrap gap-y-4 md:ml-auto md:mr-4 text-lg font-semibold items-center hidden">
+        <nav aria-label="Main" class="md:flex flex-wrap gap-y-4 md:ml-auto md:mr-4 text-lg font-semibold items-center hidden">
             <a href="index.html" class="text-white hover:text-yellow-300 mx-4">Home</a>
-            <a href="products.html" class="text-white hover:text-yellow-300 mx-4 bg-gray-800 px-2 py-1 rounded-lg">Products</a>
+            <a href="products.html" aria-current="true" class="text-white hover:text-yellow-300 mx-4 bg-gray-800 px-2 py-1 rounded-lg">Products</a>
             <a href="about.html" class="text-white hover:text-yellow-300 mx-4">About</a>
             <a href="contact.html" class="text-white hover:text-yellow-300 mx-4">Contact</a>
         </nav>
 
 
              <!-- Hidden Menu for Mobile -->
-             <div id="mobileMenu" class="absolute text-lg font-semibold top-full left-0 right-0 bg-blue-600 text-white shadow-lg z-10 w-auto h-screen md:hidden hidden pl-10">
+             <nav id="mobileMenu" aria-label="Main" class="absolute text-lg font-semibold top-full left-0 right-0 bg-blue-600 text-white shadow-lg z-10 w-auto md:hidden hidden pl-10">
                 <a href="index.html" class="block px-4 py-2 my-2 hover:text-yellow-300 ">Home</a>
-                <a href="products.html" class="block px-4 py-2 my-2 hover:text-yellow-300 bg-gray-800 rounded-lg w-11/12">Products</a>
+                <a href="products.html" aria-current="true" class="block px-4 py-2 my-2 hover:text-yellow-300 bg-gray-800 rounded-lg w-11/12">Products</a>
                 <a href="about.html" class="block px-4 py-2 my-2 hover:text-yellow-300">About</a>
                 <a href="contact.html" class="block px-4 py-2 my-2 hover:text-yellow-300">Contact</a>
-                </div>
+                </nav>
         </div>
     </header>
     
     <!-- Checkout Section -->
-    <main class="flex-grow">
+    <main id="main" tabindex="-1" class="flex-grow focus:outline-none">
     <section class="py-16">
         <div class="container mx-auto px-4">
             <!-- Shown when the cart is empty or the address has an unknown product ID -->
@@ -152,7 +153,7 @@
     <!-- Footer -->
     <footer class="bg-blue-600 text-white py-4">
         <div class="container mx-auto text-center">
-            <p>&copy; 2024 My E-Commerce Store. All rights reserved.</p>
+            <p>&copy; Minute Masters. All rights reserved.</p>
         </div>
     </footer>
 

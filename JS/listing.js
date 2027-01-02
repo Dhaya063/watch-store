@@ -51,7 +51,9 @@ function showProducts() {
     const products = findProducts(choices);
     document.getElementById('productGrid').replaceChildren(...products.map(createProductCard));
     document.getElementById('noResults').classList.toggle('hidden', products.length > 0);
-    document.getElementById('resultCount').textContent = `Showing ${products.length} of ${PRODUCTS.length} watches`;
+    const count = `Showing ${products.length} of ${PRODUCTS.length} watches`;
+    const isSimilar = products.length > 0 && !hasExactMatch(choices.search);
+    document.getElementById('resultCount').textContent = isSimilar ? `No exact match. Showing similar results. ${count}` : count;
     saveChoicesToUrl(choices);
 }
 
